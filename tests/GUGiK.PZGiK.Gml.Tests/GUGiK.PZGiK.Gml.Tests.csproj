@@ -1,0 +1,346 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <Authors>Szymon Szczerba</Authors>
+    <Version>1.0.0.0</Version>
+    <Company>Główny Urząd Geodezji i Kartografii</Company>
+    <Product></Product>
+    <Description></Description>
+    <Copyright>© GUGiK</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="FluentAssertions" Version="7.2.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="NUnit" Version="4.2.2" />
+    <PackageReference Include="NUnit.Analyzers" Version="4.4.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GUGiK.PZGiK.Gml\GUGiK.PZGiK.Gml.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_interes_prawny_brak_obu_pol__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_interes_prawny_brak_obu_pol__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_inny_interes_bez_opisu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_interes_prawny_brak_wynikajacego_z__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_interes_prawny_brak_w_zwiazku_z__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_interes_prawny_poprawny__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_uproszczonyWypisZRejestruGruntow_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_uproszczonyWypisZRejestruGruntow_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZKartotekiBudynkow_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZKartotekiBudynkow_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZKartotekiLokali_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZKartotekiLokali_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZRejestruBudynkow_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZRejestruBudynkow_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZRejestruGruntowBezDanychOsobowych_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZRejestruGruntowOrazWyrysZMapyEwidencyjnej_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZRejestruGruntowOrazWyrysZMapyEwidencyjnej_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZRejestruGruntow_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZRejestruGruntow_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZRejestruLokali_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZRejestruLokali_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZWykazuDzialekEwidencyjnych_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZWykazuPodmiotow_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wypisZWykazuPodmiotow_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\EGiB\EGiB_wyrysZMapyEwidencyjnej_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_inny_interes_bez_opisu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_interes_prawny_brak_wynikajacego_z__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_interes_prawny_brak_w_zwiazku_z__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_interes_prawny_poprawny__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_budynki_pelnaInformacja_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_budynki_pelnaInformacja_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_budynki_tylkoDaneGeometryczne_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_budynki_tylkoDaneOpisowe_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_budynki_tylkoDaneOpisowe_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_dzialkiEwidencyjne_pelnaInformacja_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_dzialkiEwidencyjne_pelnaInformacja_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_dzialkiEwidencyjne_tylkoDaneGeometryczne_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_dzialkiEwidencyjne_tylkoDaneOpisowe_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_dzialkiEwidencyjne_tylkoDaneOpisowe_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_inne_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_konturyKlasyfikacyjne_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_konturyUzytkowGruntowych_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_lokale_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_lokale_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_podmiotyWykazaneWEGiB_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_podmiotyWykazaneWEGiB_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_obiekt_punktyGraniczne_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_zbior_danePrzedmiotoweGeometryczneIOpisowe_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_zbior_danePrzedmiotoweGeometryczneIOpisowe_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_zbior_danePrzedmiotoweGeometryczne_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_zbior_danePrzedmiotoweOpisowe_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_zbior_danePrzedmiotoweOpisowe_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_zbior_pelnyZbiorDanychPrzedmiotoweIPodmiotowe_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P2\P2_zbior_pelnyZbiorDanychPrzedmiotoweIPodmiotowe_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_interes_prawny_brak_obu_pol__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_inny_interes_bez_opisu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_interes_prawny_brak_wynikajacego_z__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_interes_prawny_brak_w_zwiazku_z__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_interes_prawny_poprawny__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_kartoteka_budynkow_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_kartoteka_budynkow_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_kartoteka_lokali_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_kartoteka_lokali_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_rejestr_budynkow_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_rejestr_budynkow_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_rejestr_gruntow_bez_danych_osobowych_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_rejestr_gruntow_pelny_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_rejestr_gruntow_pelny_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_rejestr_lokali_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_rejestr_lokali_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_wykaz_dzialek_ewidencyjnych_bez_interesu__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_wykaz_podmiotow_egib_brak_interesu__FAIL.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\InteresPrawny\P5\P5_wykaz_podmiotow_egib_z_interesem__PASS.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\przykladowy-wniosek-P-P123456-EGiB.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\przykladowy-wniosek-P1.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-faill-2-none.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-faill-1-empty.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-faill-3-brakAdresuWnioskodawcy.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-faill-4-brakAdresuInnego.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-faill-5-brakInnegoSposobu.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-faill-6-brakEdoreczen.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-pass-6-miks.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-faill-7-przekroczonaIlosc.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-pass-5-eDoreczenie.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-pass-4-innySposobOdbioru.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-pass-3-wysylkaNaAdresInny.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-pass-2-wysylkaNaAdresWnioskodawcy.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-sposobyOdbioru-pass-1-odbiorOsobisty.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-interes-1.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-interes-2.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-interes-3.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-interes-4.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-interes-5.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-interes-6.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-EGiB-wszystkie-pola.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-P-wspolne-wszystkie-pola.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-P1-wszystkie-pola-i-obszary.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-P2-wszystkie-pola-interesy-obiekty.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-P3-wszystkie-pola-klasy.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-P4-wszystkie-pola-zbiory.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-P5-wszystkie-pola-interesy.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek-P6-wszystkie-pola.gml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Files\wniosek_epzgik_powiatowy_1.0.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wnp:Wniosek xmlns:xlink="http://www.w3.org/1999/xlink"
+             xmlns:gml="http://www.opengis.net/gml/3.2"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:wnp="https://geoportal.gov.pl/schemas/wniosek.epzgik.powiatowy/1.0"
+             xsi:schemaLocation="https://geoportal.gov.pl/schemas/wniosek.epzgik.powiatowy/1.0 wniosek_epzgik_powiatowy_1.0.xsd">
+	<wnp:wewnetrznyId>TEST-P</wnp:wewnetrznyId>
+	<wnp:wniosekP>
+		<wnp:WniosekP>
+			<wnp:wnioskodawca>
+				<wnp:Wnioskodawca>
+					<wnp:imie>Jan</wnp:imie>
+					<wnp:nazwisko>Testowy</wnp:nazwisko>
+					<wnp:nazwa>Test Sp. z o.o.</wnp:nazwa>
+					<wnp:rodzajWnioskodawcy>osobaPrawna</wnp:rodzajWnioskodawcy>
+					<wnp:adres>
+						<wnp:Adres>
+							<wnp:miejscowosc>Pszczyna</wnp:miejscowosc>
+							<wnp:kodPocztowy>43-200</wnp:kodPocztowy>
+							<wnp:ulica>Testowa</wnp:ulica>
+							<wnp:numerBudynku>10</wnp:numerBudynku>
+							<wnp:numerLokalu>2</wnp:numerLokalu>
+							<wnp:eDoreczenie>AE:PL-TEST-12345</wnp:eDoreczenie>
+						</wnp:Adres>
+					</wnp:adres>
+					<wnp:pesel>00210112351</wnp:pesel>
+					<wnp:regon>123456789</wnp:regon>
+					<wnp:nrTelefonu>123456789</wnp:nrTelefonu>
+					<wnp:email>test@example.pl</wnp:email>
+				</wnp:Wnioskodawca>
+			</wnp:wnioskodawca>
+			<wnp:oznaczenieWniosku>TEST.P.1</wnp:oznaczenieWniosku>
+			<wnp:data>2026-09-03</wnp:data>
+			<wnp:adresatWniosku>
+				<wnp:AdresatWniosku>
+					<wnp:rodzajAdresata>jednostkaOrganizacyjna</wnp:rodzajAdresata>
+					<wnp:teryt>2410</wnp:teryt>
+					<wnp:nazwaOrganu>Starosta Testowy</wnp:nazwaOrganu>
+					<wnp:nazwaJednostkiOrganizacyjnej>Jednostka Testowa</wnp:nazwaJednostkiOrganizacyjnej>
+					<wnp:adres>
+						<wnp:Adres>
+							<wnp:miejscowosc>Pszczyna</wnp:miejscowosc>
+							<wnp:kodPocztowy>43-200</wnp:kodPocztowy>
+							<wnp:ulica>Testowa</wnp:ulica>
+							<wnp:numerBudynku>10</wnp:numerBudynku>
+							<wnp:numerLokalu>2</wnp:numerLokalu>
+							<wnp:eDoreczenie>AE:PL-TEST-12345</wnp:eDoreczenie>
+						</wnp:Adres>
+					</wnp:adres>
+				</wnp:AdresatWniosku>
+			</wnp:adresatWniosku>
+			<wnp:oznaczenieKancelaryjne>KANC-001</wnp:oznaczenieKancelaryjne>
+			<wnp:okreslenieMaterialow>mapaZasadniczaLubEwidencjiGruntowIBudynkow</wnp:okreslenieMaterialow>
+			<wnp:okreslenieMaterialow>bazaDanychEwidencjiGruntowIBudynkow</wnp:okreslenieMaterialow>
+			<wnp:okreslenieMaterialow>bazaDanychGeodezyjnejEwidencjiSieciUzbrojeniaTerenu</wnp:okreslenieMaterialow>
+			<wnp:okreslenieMaterialow>bazaDanychObiektowTopograficznych</wnp:okreslenieMaterialow>
+			<wnp:okreslenieMaterialow>raportyTworzoneNaPodstawieBazyDanychEGiB</wnp:okreslenieMaterialow>
+			<wnp:okreslenieMaterialow>inneMaterialy</wnp:okreslenieMaterialow>
+			<wnp:celPobraniaMaterialow>celeEdukacyjne</wnp:celPobraniaMaterialow>
+			<wnp:osobaWyznaczonaDoKontaktu>
+				<wnp:OsobaDoKontaktu>
+					<wnp:imie>Anna</wnp:imie>
+					<wnp:nazwisko>Kontakt</wnp:nazwisko>
+					<wnp:email>kontakt@example.pl</wnp:email>
+					<wnp:nrTelefonu>987654321</wnp:nrTelefonu>
+				</wnp:OsobaDoKontaktu>
+			</wnp:osobaWyznaczonaDoKontaktu>
+			<wnp:sposobUdostepnienia>odbiorOsobisty</wnp:sposobUdostepnienia>
+			<wnp:sposobUdostepnienia>wysylkaNaAdresWnioskodawcy</wnp:sposobUdostepnienia>
+			<wnp:sposobUdostepnienia>wysylkaNaAdresInny</wnp:sposobUdostepnienia>
+			<wnp:sposobUdostepnienia>uslugaSieciowa</wnp:sposobUdostepnienia>
+			<wnp:sposobUdostepnienia>innaUslugaSieciowaOrganu</wnp:sposobUdostepnienia>
+			<wnp:sposobUdostepnienia>wysylkaEmail</wnp:sposobUdostepnienia>
+			<wnp:sposobUdostepnienia>innySposobOdbioru</wnp:sposobUdostepnienia>
+			<wnp:wysylkaNaAdresInny>
+				<wnp:Adres>
+					<wnp:miejscowosc>Katowice</wnp:miejscowosc>
+					<wnp:kodPocztowy>40-001</wnp:kodPocztowy>
+					<wnp:ulica>Inna</wnp:ulica>
+					<wnp:numerBudynku>5</wnp:numerBudynku>
+					<wnp:numerLokalu>7</wnp:numerLokalu>
+					<wnp:eDoreczenie>AE:PL-INNY-67890</wnp:eDoreczenie>
+				</wnp:Adres>
+			</wnp:wysylkaNaAdresInny>
+			<wnp:emailDoWysylki>wysylka@example.pl</wnp:emailDoWysylki>
+			<wnp:innySposobOdbioru>Bezpieczny kanał testowy</wnp:innySposobOdbioru>
+			<wnp:nosnikWnioskodawcyOdbiorOsobisty>true</wnp:nosnikWnioskodawcyOdbiorOsobisty>
+			<wnp:nosnikWnioskodawcyWskazanyAdres>true</wnp:nosnikWnioskodawcyWskazanyAdres>
+			<wnp:dodatkoweWyjasnienia>Wszystkie wspólne właściwości WniosekP</wnp:dodatkoweWyjasnienia>
+			<wnp:wniosekP4>
+				<wnp:WniosekP4>
+					<wnp:zakresBazy>wybranyZbiorDanych</wnp:zakresBazy>
+					<wnp:wybranyZbior>budynkiNiewykWEGiBObBudTrwZwiazZBudynkiem</wnp:wybranyZbior>
+					<wnp:wybranyZbior>budowle</wnp:wybranyZbior>
+					<wnp:wybranyZbior>ogrodzenia</wnp:wybranyZbior>
+					<wnp:wybranyZbior>komunikacja</wnp:wybranyZbior>
+					<wnp:wybranyZbior>zagospodarowanieTerenu</wnp:wybranyZbior>
+					<wnp:wybranyZbior>sportRekreacja</wnp:wybranyZbior>
+					<wnp:wybranyZbior>wody</wnp:wybranyZbior>
+					<wnp:wybranyZbior>rzezbaTerenu</wnp:wybranyZbior>
+					<wnp:daneIdentyfikujaceObszar>
+						<wnp:WniosekP2346DaneIdentyfikujaceObszar>
+							<wnp:wspolrzedneWielokataWUklInnym>
+								<gml:MultiSurface srsName="urn:ogc:def:crs:EPSG::2180"
+								                  srsDimension="2">
+									<gml:surfaceMember>
+										<gml:Polygon srsName="urn:ogc:def:crs:EPSG::2180"
+										             srsDimension="2">
+											<gml:exterior>
+												<gml:LinearRing>
+													<gml:posList srsDimension="2">500000 500000 500000 500010 500010 500010 500010 500000 500000 500000</gml:posList>
+												</gml:LinearRing>
+											</gml:exterior>
+										</gml:Polygon>
+									</gml:surfaceMember>
+								</gml:MultiSurface>
+							</wnp:wspolrzedneWielokataWUklInnym>
+							<wnp:rodzajDanychIdentyfikujacychObszar>wspolrzedneWielokataWUklInnym</wnp:rodzajDanychIdentyfikujacychObszar>
+						</wnp:WniosekP2346DaneIdentyfikujaceObszar>
+					</wnp:daneIdentyfikujaceObszar>
+					<wnp:dodatkoweWyjasnienia>Wszystkie zbiory BDOT500</wnp:dodatkoweWyjasnienia>
+				</wnp:WniosekP4>
+			</wnp:wniosekP4>
+			<wnp:wniosekP4>
+				<wnp:WniosekP4>
+					<wnp:zakresBazy>pelnyZbiorDanych</wnp:zakresBazy>
+					<wnp:daneIdentyfikujaceObszar>
+						<wnp:WniosekP2346DaneIdentyfikujaceObszar>
+							<wnp:jednostkaPodzialuDlaCelowEGiB>241005_4.0001.1131</wnp:jednostkaPodzialuDlaCelowEGiB>
+							<wnp:rodzajDanychIdentyfikujacychObszar>jednostkiPodzialuDlaCelowEGiB</wnp:rodzajDanychIdentyfikujacychObszar>
+						</wnp:WniosekP2346DaneIdentyfikujaceObszar>
+					</wnp:daneIdentyfikujaceObszar>
+				</wnp:WniosekP4>
+			</wnp:wniosekP4>
+		</wnp:WniosekP>
+	</wnp:wniosekP>
+</wnp:Wniosek>

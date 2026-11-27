@@ -1,0 +1,16 @@
+# Zgłaszanie uwag do wersji BETA
+
+Zachęcamy starostwa, miasta na prawach powiatu i dostawców oprogramowania do testowania integracji oraz zgłaszania uwag w zakładce Issues, jeżeli została włączona.
+
+Zgłoszenie powinno zawierać:
+
+- wersję biblioteki lub commit oraz wersję XSD;
+- środowisko i wersję .NET (jeżeli dotyczy);
+- rodzaj wniosku i opis problemu;
+- kroki odtworzenia, wynik oczekiwany i rzeczywisty;
+- minimalny syntetyczny przykład GML lub fragment kodu;
+- informację, czy problem dotyczy XSD, UML, odczytu, zapisu, walidacji czy integracji.
+
+Nie zamieszczaj danych osobowych, rzeczywistych wniosków, podpisów, danych dostępowych ani informacji poufnych. Problemów bezpieczeństwa nie należy opisywać publicznie; należy przekazać je właściwym oficjalnym kanałem GUGiK.
+
+Zgłoszenia będą materiałem do dalszych prac nad biblioteką. Publikacja BETA nie oznacza gwarancji terminu wdrożenia zgłoszonej zmiany.
