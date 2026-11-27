@@ -1,0 +1,1230 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!--GUGiK 01.10.2026-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified"
+           targetNamespace="https://geoportal.gov.pl/schemas/wniosek.epzgik.powiatowy/1.0"
+           xmlns:wnp="https://geoportal.gov.pl/schemas/wniosek.epzgik.powiatowy/1.0"
+           version="1.0"
+           xmlns:gml="http://www.opengis.net/gml/3.2">
+	<xs:import namespace="http://www.opengis.net/gml/3.2"
+	           schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>
+	<xs:annotation>
+		<xs:appinfo>
+			<gml:gmlProfileSchema>GML 3.2.1</gml:gmlProfileSchema>
+		</xs:appinfo>
+	</xs:annotation>
+	<xs:element name="Adres"
+	            type="wnp:AdresType"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="AdresType">
+		<xs:sequence>
+			<xs:element name="miejscowosc"
+			            type="xs:string"/>
+			<xs:element name="kodPocztowy"
+			            type="xs:string"/>
+			<xs:element name="ulica"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="numerBudynku"
+			            type="xs:string"/>
+			<xs:element name="numerLokalu"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="eDoreczenie"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AdresPropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:Adres"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="AdresatWniosku"
+	            type="wnp:AdresatWnioskuType"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="AdresatWnioskuType">
+		<xs:sequence>
+			<xs:element name="rodzajAdresata"
+			            type="wnp:RodzajAdresataType"/>
+			<xs:element name="teryt"
+			            type="xs:string"/>
+			<xs:element name="nazwaOrganu"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="nazwaJednostkiOrganizacyjnej"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="adres">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:Adres"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AdresatWnioskuPropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:AdresatWniosku"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="DaneIdentyfikujaceObszar"
+	            type="wnp:DaneIdentyfikujaceObszarType"
+	            substitutionGroup="gml:AbstractGML"
+	            abstract="true"/>
+	<xs:complexType name="DaneIdentyfikujaceObszarType"
+	                abstract="true">
+		<xs:complexContent>
+			<xs:extension base="gml:AbstractGMLType">
+				<xs:sequence>
+					<xs:element name="jednostkaPodzialuTerytKraju"
+					            type="xs:string"
+					            minOccurs="0"
+					            maxOccurs="unbounded"/>
+					<xs:element name="jednostkaPodzialuDlaCelowEGiB"
+					            type="xs:string"
+					            minOccurs="0"
+					            maxOccurs="unbounded"/>
+					<xs:element name="wspolrzedneWielokataWUkl2000"
+					            type="gml:MultiSurfacePropertyType"
+					            minOccurs="0"
+					            maxOccurs="1"/>
+					<xs:element name="wspolrzedneWielokataWUklInnym"
+					            type="gml:MultiSurfacePropertyType"
+					            minOccurs="0"
+					            maxOccurs="1"/>
+					<xs:element name="liczbaZalacznikowGraficznych"
+					            type="xs:integer"
+					            minOccurs="0"
+					            maxOccurs="1"/>
+					<xs:element name="obszarOkreslonyWektorowoWUkl2000"
+					            type="gml:MultiSurfacePropertyType"
+					            minOccurs="0"
+					            maxOccurs="1"/>
+					<xs:element name="obszarOkreslonyWektorowoWUklInnym"
+					            type="gml:MultiSurfacePropertyType"
+					            minOccurs="0"
+					            maxOccurs="1"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="DaneIdentyfikujaceObszarPropertyType">
+		<xs:sequence minOccurs="0">
+			<xs:element ref="wnp:DaneIdentyfikujaceObszar"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:AssociationAttributeGroup"/>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="OsobaDoKontaktu"
+	            type="wnp:OsobaDoKontaktuType"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="OsobaDoKontaktuType">
+		<xs:sequence>
+			<xs:element name="imie"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="nazwisko"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="email"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="nrTelefonu"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="OsobaDoKontaktuPropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:OsobaDoKontaktu"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="Wniosek"
+	            type="wnp:WniosekType"
+	            substitutionGroup="gml:AbstractFeature"/>
+	<xs:complexType name="WniosekType">
+		<xs:complexContent>
+			<xs:extension base="gml:AbstractFeatureType">
+				<xs:sequence>
+					<xs:element name="wewnetrznyId"
+					            type="xs:string"
+					            minOccurs="0"
+					            maxOccurs="1"/>
+					<xs:element name="wniosekP"
+					            minOccurs="0"
+					            maxOccurs="1">
+						<xs:complexType>
+							<xs:complexContent>
+								<xs:extension base="gml:AbstractMemberType">
+									<xs:sequence>
+										<xs:element ref="wnp:WniosekP"/>
+									</xs:sequence>
+								</xs:extension>
+							</xs:complexContent>
+						</xs:complexType>
+					</xs:element>
+					<xs:element name="wniosekEGiB"
+					            minOccurs="0"
+					            maxOccurs="1">
+						<xs:complexType>
+							<xs:complexContent>
+								<xs:extension base="gml:AbstractMemberType">
+									<xs:sequence>
+										<xs:element ref="wnp:WniosekEGiB"/>
+									</xs:sequence>
+								</xs:extension>
+							</xs:complexContent>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="WniosekPropertyType">
+		<xs:sequence minOccurs="0">
+			<xs:element ref="wnp:Wniosek"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:AssociationAttributeGroup"/>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekEGiB"
+	            type="wnp:WniosekEGiBType"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WniosekEGiBType">
+		<xs:sequence>
+			<xs:element name="wnioskodawca">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:Wnioskodawca"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="oznaczenieWniosku"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="data"
+			            type="xs:date"/>
+			<xs:element name="adresatWniosku">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:AdresatWniosku"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="oznaczenieKancelaryjne"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="przedmiotWniosku"
+			            type="wnp:WniosekEGiBPrzedmiotWnioskuType"
+			            minOccurs="1"
+			            maxOccurs="11"/>
+			<xs:element name="daneIdentyfikujaceNieruchomosc">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekEGiBDaneIdentyfikujaceNieruchomosc"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="wnioskodawcaInteres"
+			            type="wnp:WniosekEGiBWnioskodawcaInteresType"/>
+			<xs:element name="interesPrawnyWynikajacyZ"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="interesPrawnyWZwiazkuZ"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="osobaWyznaczonaDoKontaktu"
+			            minOccurs="0"
+			            maxOccurs="1">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:OsobaDoKontaktu"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="postacDokumentu"
+			            type="wnp:WniosekEGiBPostacDokumentuType"
+			            minOccurs="1"
+			            maxOccurs="2"/>
+			<xs:element name="sposobOdbioru"
+			            type="wnp:WniosekEGiBSposobOdbioruType"
+			            minOccurs="1"
+			            maxOccurs="5"/>
+			<xs:element name="wysylkaNaAdresInny"
+			            minOccurs="0"
+			            maxOccurs="1">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:Adres"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="innySposobOdbioru"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="dodatkoweWyjasnienia"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WniosekEGiBPropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:WniosekEGiB"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekEGiBDaneIdentyfikujaceNieruchomosc"
+	            type="wnp:WniosekEGiBDaneIdentyfikujaceNieruchomoscType"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WniosekEGiBDaneIdentyfikujaceNieruchomoscType">
+		<xs:sequence>
+			<xs:element name="powiat"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="gmina"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="obreb"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="adres"
+			            minOccurs="0"
+			            maxOccurs="1">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:Adres"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="nrJednostkiRejestrowej"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="numerDzialkiEwidencyjnej"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="unbounded"/>
+			<xs:element name="numerBudynku"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="unbounded"/>
+			<xs:element name="numerLokalu"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="unbounded"/>
+			<xs:element name="numerKw"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WniosekEGiBDaneIdentyfikujaceNieruchomoscPropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:WniosekEGiBDaneIdentyfikujaceNieruchomosc"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekP"
+	            type="wnp:WniosekPType"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WniosekPType">
+		<xs:sequence>
+			<xs:element name="wnioskodawca">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:Wnioskodawca"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="oznaczenieWniosku"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="data"
+			            type="xs:date"/>
+			<xs:element name="adresatWniosku">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:AdresatWniosku"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="oznaczenieKancelaryjne"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="okreslenieMaterialow"
+			            type="wnp:WniosekPOkreslenieMaterialowType"
+			            minOccurs="1"
+			            maxOccurs="6"/>
+			<xs:element name="celPobraniaMaterialow"
+			            type="wnp:WniosekPCelPobraniaMaterialowType"/>
+			<xs:element name="osobaWyznaczonaDoKontaktu"
+			            minOccurs="0"
+			            maxOccurs="1">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:OsobaDoKontaktu"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="sposobUdostepnienia"
+			            type="wnp:WniosekPSposobUdostepnieniaType"
+			            minOccurs="1"
+			            maxOccurs="7"/>
+			<xs:element name="wysylkaNaAdresInny"
+			            minOccurs="0"
+			            maxOccurs="1">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:Adres"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="emailDoWysylki"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="innySposobOdbioru"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="nosnikWnioskodawcyOdbiorOsobisty"
+			            type="xs:boolean"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="nosnikWnioskodawcyWskazanyAdres"
+			            type="xs:boolean"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="dodatkoweWyjasnienia"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="wniosekP1"
+			            minOccurs="0"
+			            maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP1"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="wniosekP2"
+			            minOccurs="0"
+			            maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP2"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="wniosekP3"
+			            minOccurs="0"
+			            maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP3"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="wniosekP4"
+			            minOccurs="0"
+			            maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP4"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="wniosekP5"
+			            minOccurs="0"
+			            maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP5"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="wniosekP6"
+			            minOccurs="0"
+			            maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP6"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WniosekPPropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:WniosekP"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekP1"
+	            type="wnp:WniosekP1Type"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WniosekP1Type">
+		<xs:sequence>
+			<xs:element name="rodzajMapy"
+			            type="wnp:WniosekP1RodzajMapyType"/>
+			<xs:element name="postacMapy"
+			            type="wnp:WniosekP1PostacMapyType"/>
+			<xs:element name="liczbaEgzemplarzyMapyDrukowanej"
+			            type="xs:integer"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="skalaMapy"
+			            type="wnp:WniosekP1SkalaMapyType"/>
+			<xs:element name="formatWydrukuMapy"
+			            type="wnp:WniosekP1FormatWydrukuMapyType"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="kolorystykaWydrukuMapy"
+			            type="wnp:WniosekP1KolorystykaWydrukuMapyType"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="daneIdentyfikujaceObszar">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP1DaneIdentyfikujaceObszar"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="dodatkoweWyjasnienia"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WniosekP1PropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:WniosekP1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekP1DaneIdentyfikujaceObszar"
+	            type="wnp:WniosekP1DaneIdentyfikujaceObszarType"
+	            substitutionGroup="wnp:DaneIdentyfikujaceObszar"/>
+	<xs:complexType name="WniosekP1DaneIdentyfikujaceObszarType">
+		<xs:complexContent>
+			<xs:extension base="wnp:DaneIdentyfikujaceObszarType">
+				<xs:sequence>
+					<xs:element name="rodzajDanychIdentyfikujacychObszar"
+					            type="wnp:WniosekP1RodzajDanychIdentyfikujacychObszarType"/>
+					<xs:element name="godloArkuszaMapy"
+					            type="xs:string"
+					            minOccurs="0"
+					            maxOccurs="1"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="WniosekP1DaneIdentyfikujaceObszarPropertyType">
+		<xs:sequence minOccurs="0">
+			<xs:element ref="wnp:WniosekP1DaneIdentyfikujaceObszar"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:AssociationAttributeGroup"/>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekP2"
+	            type="wnp:WniosekP2Type"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WniosekP2Type">
+		<xs:sequence>
+			<xs:element name="zbiorDanych"
+			            type="wnp:WniosekP2ZbiorDanychEGiBType"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="wybranyObiekt"
+			            type="wnp:WniosekP2WybranyObiektEGiBType"
+			            minOccurs="0"
+			            maxOccurs="8"/>
+			<xs:element name="zakresDzialkiEwidencyjne"
+			            type="wnp:WniosekP2ZakresEGiBType"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="zakresBudynki"
+			            type="wnp:WniosekP2ZakresEGiBType"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="wnioskodawcaInteres"
+			            type="wnp:WniosekP2WnioskodawcaInteresType"/>
+			<xs:element name="interesPrawnyWynikajacyZ"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="interesPrawnyWZwiazkuZ"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="daneIdentyfikujaceObszar">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP2346DaneIdentyfikujaceObszar"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="dodatkoweWyjasnienia"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WniosekP2PropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:WniosekP2"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekP2346DaneIdentyfikujaceObszar"
+	            type="wnp:WniosekP2346DaneIdentyfikujaceObszarType"
+	            substitutionGroup="wnp:DaneIdentyfikujaceObszar"/>
+	<xs:complexType name="WniosekP2346DaneIdentyfikujaceObszarType">
+		<xs:complexContent>
+			<xs:extension base="wnp:DaneIdentyfikujaceObszarType">
+				<xs:sequence>
+					<xs:element name="rodzajDanychIdentyfikujacychObszar"
+					            type="wnp:WniosekP2346RodzajDanychIdentyfikujacychObszarType"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="WniosekP2346DaneIdentyfikujaceObszarPropertyType">
+		<xs:sequence minOccurs="0">
+			<xs:element ref="wnp:WniosekP2346DaneIdentyfikujaceObszar"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:AssociationAttributeGroup"/>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekP3"
+	            type="wnp:WniosekP3Type"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WniosekP3Type">
+		<xs:sequence>
+			<xs:element name="zakresBazy"
+			            type="wnp:WniosekP3ZakresBazyGESUTType"/>
+			<xs:element name="wybranaKlasa"
+			            type="wnp:WniosekP3WybranaKlasaGESUTType"
+			            minOccurs="0"
+			            maxOccurs="10"/>
+			<xs:element name="daneIdentyfikujaceObszar">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP2346DaneIdentyfikujaceObszar"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="dodatkoweWyjasnienia"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WniosekP3PropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:WniosekP3"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekP4"
+	            type="wnp:WniosekP4Type"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WniosekP4Type">
+		<xs:sequence>
+			<xs:element name="zakresBazy"
+			            type="wnp:WniosekP4ZakresBazyBDOT500Type"/>
+			<xs:element name="wybranyZbior"
+			            type="wnp:WniosekP4WybranyZbiorDanychBDOT500Type"
+			            minOccurs="0"
+			            maxOccurs="8"/>
+			<xs:element name="daneIdentyfikujaceObszar">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP2346DaneIdentyfikujaceObszar"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="dodatkoweWyjasnienia"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WniosekP4PropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:WniosekP4"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekP5"
+	            type="wnp:WniosekP5Type"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WniosekP5Type">
+		<xs:sequence>
+			<xs:element name="kopiaRejestru"
+			            type="wnp:WniosekP5KopiaRejestruType"
+			            minOccurs="0"
+			            maxOccurs="3"/>
+			<xs:element name="zakresRejestru"
+			            type="wnp:WniosekP5ZakresRejestruType"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="kopiaKartoteki"
+			            type="wnp:WniosekP5KopiaKartotekiType"
+			            minOccurs="0"
+			            maxOccurs="2"/>
+			<xs:element name="wykazSkorowidz"
+			            type="wnp:WniosekP5WykazSkorowidzType"
+			            minOccurs="0"
+			            maxOccurs="2"/>
+			<xs:element name="postacMaterialu"
+			            type="wnp:WniosekP5PostacMaterialuType"
+			            minOccurs="1"
+			            maxOccurs="2"/>
+			<xs:element name="wnioskodawcaInteres"
+			            type="wnp:WniosekP5WnioskodawcaInteresType"/>
+			<xs:element name="interesPrawnyWynikajacyZ"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="interesPrawnyWZwiazkuZ"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="daneIdentyfikujaceObszar">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP5DaneIdentyfikujaceObszar"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="dodatkoweWyjasnienia"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WniosekP5PropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:WniosekP5"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekP5DaneIdentyfikujaceObszar"
+	            type="wnp:WniosekP5DaneIdentyfikujaceObszarType"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WniosekP5DaneIdentyfikujaceObszarType">
+		<xs:sequence>
+			<xs:element name="jednostkaPodzialuTerytKraju"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="unbounded"/>
+			<xs:element name="jednostkaPodzialuDlaCelowEGiB"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="unbounded"/>
+			<xs:element name="dodatkoweWyjasnienia"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="rodzajDanychIdentyfikujacychObszar"
+			            type="wnp:WniosekP5RodzajDanychIdentyfikujacychObszarType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WniosekP5DaneIdentyfikujaceObszarPropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:WniosekP5DaneIdentyfikujaceObszar"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="WniosekP6"
+	            type="wnp:WniosekP6Type"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WniosekP6Type">
+		<xs:sequence>
+			<xs:element name="zakresMaterialu"
+			            type="wnp:WniosekP6ZakresMaterialuType"
+			            minOccurs="1"
+			            maxOccurs="2"/>
+			<xs:element name="inneNiewymienione"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="postacMaterialu"
+			            type="wnp:WniosekP6PostacMaterialuType"
+			            minOccurs="1"
+			            maxOccurs="2"/>
+			<xs:element name="liczbaEgzemplarzy"
+			            type="xs:int"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="daneIdentyfikujaceObszar">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:WniosekP2346DaneIdentyfikujaceObszar"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="dodatkoweWyjasnienia"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WniosekP6PropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:WniosekP6"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="Wnioskodawca"
+	            type="wnp:WnioskodawcaType"
+	            substitutionGroup="gml:AbstractObject"/>
+	<xs:complexType name="WnioskodawcaType">
+		<xs:sequence>
+			<xs:element name="imie"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="nazwisko"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="nazwa"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="rodzajWnioskodawcy"
+			            type="wnp:RodzajWnioskodawcyType"/>
+			<xs:element name="adres">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="gml:AbstractMemberType">
+							<xs:sequence>
+								<xs:element ref="wnp:Adres"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="pesel"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="regon"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="nrTelefonu"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+			<xs:element name="email"
+			            type="xs:string"
+			            minOccurs="0"
+			            maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WnioskodawcaPropertyType">
+		<xs:sequence>
+			<xs:element ref="wnp:Wnioskodawca"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:simpleType name="RodzajAdresataType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="organ"/>
+			<xs:enumeration value="jednostkaOrganizacyjna"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RodzajWnioskodawcyType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="osobaFizyczna"/>
+			<xs:enumeration value="osobaPrawna"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekEGiBPostacDokumentuType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="papierowa"/>
+			<xs:enumeration value="elektroniczna"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekEGiBPrzedmiotWnioskuType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="wypisZRejestruGruntow"/>
+			<xs:enumeration value="wypisZRejestruGruntowOrazWyrysZMapyEwidencyjnej"/>
+			<xs:enumeration value="wyrysZMapyEwidencyjnej"/>
+			<xs:enumeration value="uproszczonyWypisZRejestruGruntow"/>
+			<xs:enumeration value="wypisZRejestruGruntowBezDanychOsobowych"/>
+			<xs:enumeration value="wypisZKartotekiBudynkow"/>
+			<xs:enumeration value="wypisZRejestruBudynkow"/>
+			<xs:enumeration value="wypisZRejestruLokali"/>
+			<xs:enumeration value="wypisZKartotekiLokali"/>
+			<xs:enumeration value="wypisZWykazuDzialekEwidencyjnych"/>
+			<xs:enumeration value="wypisZWykazuPodmiotow"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekEGiBSposobOdbioruType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="odbiorOsobisty"/>
+			<xs:enumeration value="wysylkaNaAdresWnioskodawcy"/>
+			<xs:enumeration value="wysylkaNaAdresInny"/>
+			<xs:enumeration value="innySposobOdbioru"/>
+			<xs:enumeration value="eDoreczenie"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekEGiBWnioskodawcaInteresType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="wlascicielLubWladajacy"/>
+			<xs:enumeration value="organLubPodmiotPubliczny"/>
+			<xs:enumeration value="operatorSieciTelekomunikacyjnych"/>
+			<xs:enumeration value="operatorSystemuEnergetycznego"/>
+			<xs:enumeration value="sadProwadzacyPostepowanie"/>
+			<xs:enumeration value="interesPrawnyWDostepieDoDanych"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP1FormatWydrukuMapyType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="A0"/>
+			<xs:enumeration value="A1"/>
+			<xs:enumeration value="A2"/>
+			<xs:enumeration value="A3"/>
+			<xs:enumeration value="A4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP1KolorystykaWydrukuMapyType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="kolorowa"/>
+			<xs:enumeration value="czarnoBiala"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP1PostacMapyType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="drukowana"/>
+			<xs:enumeration value="wektorowa"/>
+			<xs:enumeration value="rastrowa"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP1RodzajDanychIdentyfikujacychObszarType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="jednostkiPodzialuTerytorialnegoKraju"/>
+			<xs:enumeration value="jednostkiPodzialuDlaCelowEGiB"/>
+			<xs:enumeration value="godloArkuszaMapy"/>
+			<xs:enumeration value="wspolrzedneWielokataWUkl2000"/>
+			<xs:enumeration value="obszarOkreslonyWZalacznikuGraficznym"/>
+			<xs:enumeration value="obszarOkreslonyWZalacznikuWektorowymWUkl2000"/>
+			<xs:enumeration value="obszarOkreslonyWZalacznikuWektorowymWUklInnym"/>
+			<xs:enumeration value="wspolrzedneWielokataWUklInnym"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP1RodzajMapyType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="zasadnicza"/>
+			<xs:enumeration value="ewidencjiGruntowIBudynkow"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP1SkalaMapyType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="500"/>
+			<xs:enumeration value="1000"/>
+			<xs:enumeration value="2000"/>
+			<xs:enumeration value="5000"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP2346RodzajDanychIdentyfikujacychObszarType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="jednostkiPodzialuTerytorialnegoKraju"/>
+			<xs:enumeration value="jednostkiPodzialuDlaCelowEGiB"/>
+			<xs:enumeration value="wspolrzedneWielokataWUkl2000"/>
+			<xs:enumeration value="obszarOkreslonyWZalacznikuGraficznym"/>
+			<xs:enumeration value="obszarOkreslonyWZalacznikuWektorowymWUkl2000"/>
+			<xs:enumeration value="obszarOkreslonyWZalacznikuWektorowymWUklInnym"/>
+			<xs:enumeration value="wspolrzedneWielokataWUklInnym"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP2WnioskodawcaInteresType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="wlascicielLubWladajacy"/>
+			<xs:enumeration value="organLubPodmiotPubliczny"/>
+			<xs:enumeration value="operatorSieciTelekomunikacyjnych"/>
+			<xs:enumeration value="operatorSystemuEnergetycznego"/>
+			<xs:enumeration value="sadProwadzacyPostepowanie"/>
+			<xs:enumeration value="interesPrawnyWDostepieDoDanych"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP2WybranyObiektEGiBType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="dzialkiEwidencyjne"/>
+			<xs:enumeration value="budynki"/>
+			<xs:enumeration value="podmiotyWykazaneWEGiB"/>
+			<xs:enumeration value="lokale"/>
+			<xs:enumeration value="punktyGraniczne"/>
+			<xs:enumeration value="konturyUzytkowGruntowych"/>
+			<xs:enumeration value="konturyKlasyfikacyjne"/>
+			<xs:enumeration value="inne"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP2ZakresEGiBType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="pelnaInformacja"/>
+			<xs:enumeration value="tylkoDaneOpisowe"/>
+			<xs:enumeration value="tylkoDaneGeometryczne"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP2ZbiorDanychEGiBType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="pelnyZbiorDanychPrzedmiotoweIPodmiotowe"/>
+			<xs:enumeration value="danePrzedmiotoweGeometryczneIOpisowe"/>
+			<xs:enumeration value="danePrzedmiotoweGeometryczne"/>
+			<xs:enumeration value="danePrzedmiotoweOpisowe"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP3WybranaKlasaGESUTType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="siecWodociagowa"/>
+			<xs:enumeration value="siecKanalizacyjna"/>
+			<xs:enumeration value="siecElektroenergetyczna"/>
+			<xs:enumeration value="siecGazowa"/>
+			<xs:enumeration value="siecCieplownicza"/>
+			<xs:enumeration value="siecTelekomunikacyjna"/>
+			<xs:enumeration value="siecSpecjalna"/>
+			<xs:enumeration value="siecNiezidentyfikowana"/>
+			<xs:enumeration value="urzadzeniaTowarzyszaceLiniowe"/>
+			<xs:enumeration value="inneUrzadzeniaTowarzyszace"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP3ZakresBazyGESUTType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="pelnyZbiorDanych"/>
+			<xs:enumeration value="wybraneKlasy"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP4WybranyZbiorDanychBDOT500Type">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="budynkiNiewykWEGiBObBudTrwZwiazZBudynkiem"/>
+			<xs:enumeration value="budowle"/>
+			<xs:enumeration value="ogrodzenia"/>
+			<xs:enumeration value="komunikacja"/>
+			<xs:enumeration value="zagospodarowanieTerenu"/>
+			<xs:enumeration value="sportRekreacja"/>
+			<xs:enumeration value="wody"/>
+			<xs:enumeration value="rzezbaTerenu"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP4ZakresBazyBDOT500Type">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="pelnyZbiorDanych"/>
+			<xs:enumeration value="wybranyZbiorDanych"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP5KopiaKartotekiType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="budynkow"/>
+			<xs:enumeration value="lokali"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP5KopiaRejestruType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="gruntow"/>
+			<xs:enumeration value="budynkow"/>
+			<xs:enumeration value="lokali"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP5PostacMaterialuType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="elektroniczna"/>
+			<xs:enumeration value="drukowana"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP5RodzajDanychIdentyfikujacychObszarType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="jednostkiPodzialuTerytorialnegoKraju"/>
+			<xs:enumeration value="jednostkiPodzialuDlaCelowEGiB"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP5WnioskodawcaInteresType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="wlascicielLubWladajacy"/>
+			<xs:enumeration value="organLubPodmiotPubliczny"/>
+			<xs:enumeration value="operatorSieciTelekomunikacyjnych"/>
+			<xs:enumeration value="operatorSystemuEnergetycznego"/>
+			<xs:enumeration value="sadProwadzacyPostepowanie"/>
+			<xs:enumeration value="interesPrawnyWDostepieDoDanych"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP5WykazSkorowidzType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="dzialekEwidencyjnych"/>
+			<xs:enumeration value="podmiotowEGiB"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP5ZakresRejestruType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="wPelnymZakresie"/>
+			<xs:enumeration value="bezDanychOsobowych"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP6PostacMaterialuType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="elektroniczna"/>
+			<xs:enumeration value="drukowana"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekP6ZakresMaterialuType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="dokumentyZOperatu"/>
+			<xs:enumeration value="inneNiewymienione"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekPCelPobraniaMaterialowType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="dlaPotrzebWlasnych"/>
+			<xs:enumeration value="dlaDowolnychPotrzeb"/>
+			<xs:enumeration value="udostepnienieDanychPodmiotowiWladajacemu"/>
+			<xs:enumeration value="celeEdukacyjne"/>
+			<xs:enumeration value="celeBadanNaukowychPracRozwojowych"/>
+			<xs:enumeration value="celeObronnosciPanstwa"/>
+			<xs:enumeration value="celeBezpieczenstwaWewnetrznego"/>
+			<xs:enumeration value="pierwszeUdostepnienieGesutPodmiotowiWladajacemu"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekPOkreslenieMaterialowType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="mapaZasadniczaLubEwidencjiGruntowIBudynkow"/>
+			<xs:enumeration value="bazaDanychEwidencjiGruntowIBudynkow"/>
+			<xs:enumeration value="bazaDanychGeodezyjnejEwidencjiSieciUzbrojeniaTerenu"/>
+			<xs:enumeration value="bazaDanychObiektowTopograficznych"/>
+			<xs:enumeration value="raportyTworzoneNaPodstawieBazyDanychEGiB"/>
+			<xs:enumeration value="inneMaterialy"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WniosekPSposobUdostepnieniaType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="odbiorOsobisty"/>
+			<xs:enumeration value="wysylkaNaAdresWnioskodawcy"/>
+			<xs:enumeration value="wysylkaNaAdresInny"/>
+			<xs:enumeration value="uslugaSieciowa"/>
+			<xs:enumeration value="innaUslugaSieciowaOrganu"/>
+			<xs:enumeration value="wysylkaEmail"/>
+			<xs:enumeration value="innySposobOdbioru"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

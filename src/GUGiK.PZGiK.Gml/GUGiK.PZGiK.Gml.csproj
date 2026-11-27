@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+
+        <Authors>Szymon Szczerba</Authors>
+        <Company>Główny Urząd Geodezji i Kartografii</Company>
+        <Product>GUGiK.PZGiK.Gml</Product>
+        <Description>Biblioteka referencyjna do generowania, odczytu i walidacji elektronicznych wniosków o udostępnienie materiałów PZGiK w formacie GML.</Description>
+        <Copyright>© 2026 GUGiK</Copyright>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+        <Version>1.0.0-beta.1</Version>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+        <FileVersion>1.0.0.0</FileVersion>
+
+        <RepositoryUrl>https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageProjectUrl>https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK</PackageProjectUrl>
+        <PackageTags>GUGiK;PZGiK;eWnioski;GML;XSD;UML;Geodezja;Walidacja</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Autofac" Version="9.0.0" />
+        <PackageReference Include="NetTopologySuite" Version="2.6.0" />
+    </ItemGroup>
+
+</Project>
