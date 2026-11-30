@@ -280,39 +280,63 @@ Szczegółowe informacje dotyczące zgłaszania uwag znajdują się w pliku [CON
 
 ## 14. Licencja
 
-Projekt jest udostępniany na licencji **MIT**.
+Materiały udostępniane przez Główny Urząd Geodezji i Kartografii w ramach projektu eWnioski PZGiK podlegają następującym warunkom licencyjnym.
 
-Biblioteka, jej kod źródłowy oraz materiały objęte licencją MIT mogą być wykorzystywane nieodpłatnie, zarówno do celów komercyjnych, jak i niekomercyjnych, bez ograniczeń czasowych, terytorialnych oraz ilościowych.
+### 14.1. Kod źródłowy – MIT
+
+Biblioteka `GUGiK.PZGiK.Gml`, jej kod źródłowy oraz testy jednostkowe są udostępniane na licencji **MIT**.
 
 Dopuszcza się w szczególności:
 
 - nieodpłatne korzystanie z biblioteki;
-- wykorzystywanie biblioteki w oprogramowaniu komercyjnym;
+- wykorzystywanie biblioteki w oprogramowaniu komercyjnym i niekomercyjnym;
 - integrację z dowolnymi systemami informatycznymi;
 - kopiowanie i modyfikowanie kodu źródłowego;
 - tworzenie własnych implementacji w dowolnych językach programowania;
 - rozpowszechnianie oryginalnych oraz zmodyfikowanych wersji biblioteki;
-- wykorzystywanie biblioteki w oprogramowaniu o otwartym lub zamkniętym kodzie źródłowym;
-- wykorzystywanie materiałów do celów edukacyjnych, badawczych i wdrożeniowych.
+- wykorzystywanie biblioteki w oprogramowaniu o otwartym lub zamkniętym kodzie źródłowym.
 
 Nie wprowadza się ograniczeń dotyczących liczby użytkowników, stanowisk, instalacji, systemów informatycznych ani liczby przetwarzanych wniosków.
 
 Korzystanie z biblioteki nie wymaga rejestracji, uzyskania indywidualnej zgody ani ponoszenia opłat licencyjnych na rzecz Głównego Urzędu Geodezji i Kartografii.
 
-Warunkiem rozpowszechniania kodu źródłowego lub jego istotnych fragmentów jest zachowanie informacji o prawach autorskich oraz treści licencji MIT.
+Warunkiem rozpowszechniania kopii oprogramowania lub jego istotnych fragmentów jest zachowanie informacji o prawach autorskich oraz treści licencji MIT.
+
+Zaleca się również wskazanie Głównego Urzędu Geodezji i Kartografii jako autora biblioteki oraz podanie adresu oficjalnego repozytorium projektu.
 
 Oprogramowanie jest udostępniane w stanie, w jakim się znajduje, bez gwarancji jego działania, kompletności lub przydatności do określonego celu.
 
-Komponenty zewnętrzne wykorzystywane przez projekt podlegają warunkom właściwych dla nich licencji.
+### 14.2. Schematy XSD, model UML i dokumentacja – CC BY 4.0
 
-Szczegółowe warunki licencji określa plik [LICENSE](LICENSE).
+Schematy XSD, model UML oraz dokumentacja opracowane przez Główny Urząd Geodezji i Kartografii są udostępniane na licencji **Creative Commons Uznanie autorstwa 4.0 Międzynarodowe (CC BY 4.0)**.
 
----
+Licencja umożliwia kopiowanie, rozpowszechnianie, modyfikowanie i wykorzystywanie materiałów zarówno do celów komercyjnych, jak i niekomercyjnych.
 
-**Główny Urząd Geodezji i Kartografii**
+Przy rozpowszechnianiu oryginalnych lub zmodyfikowanych materiałów należy:
 
-Strona internetowa: [www.gov.pl/web/gugik](https://www.gov.pl/web/gugik)
+- wskazać Główny Urząd Geodezji i Kartografii jako autora materiałów;
+- wskazać źródło materiałów poprzez odwołanie do oficjalnego repozytorium projektu;
+- wskazać obowiązującą licencję CC BY 4.0;
+- zamieścić informację o dokonanych modyfikacjach, jeżeli zostały wprowadzone.
 
-Repozytorium: [GitHub – eWnioskiPZGiK](https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK)
+Zalecany sposób wskazania źródła:
 
-© 2026 Główny Urząd Geodezji i Kartografii
+> Główny Urząd Geodezji i Kartografii – eWnioski PZGiK.
+>
+> Źródło: https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK
+>
+> Licencja: CC BY 4.0 – https://creativecommons.org/licenses/by/4.0/
+
+Pełna treść licencji dostępna jest pod adresem:
+
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+### 14.3. Komponenty zewnętrzne
+
+Zewnętrzne schematy XSD, biblioteki oraz inne komponenty wykorzystywane przez projekt podlegają warunkom właściwych dla nich licencji.
+
+Udostępnienie tych komponentów w ramach projektu eWnioski PZGiK nie zmienia ich oryginalnych warunków licencyjnych ani informacji o prawach autorskich.
+
+### 14.4. Szczegółowe warunki licencyjne
+
+Szczegółowe warunki licencyjne określa plik [LICENSE](LICENSE).
