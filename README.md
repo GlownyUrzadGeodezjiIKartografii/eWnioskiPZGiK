@@ -14,8 +14,8 @@
 |---|---|
 | Projekt | eWnioski PZGiK |
 | Biblioteka | GUGiK.PZGiK.Gml |
-| Techniczna wersja biblioteki (`Version` w projekcie C#) | 1.0.0.0 |
-| Planowane oznaczenie wydania BETA | 1.0.0-beta.1 |
+| Techniczna wersja biblioteki (`AssemblyVersion` i `FileVersion`) | 1.0.0.0 |
+| Oznaczenie wydania BETA | 1.0.0-beta.1 |
 | Status | BETA – wersja rozwojowa |
 | Wersja schematu aplikacyjnego XSD | 1.0 |
 | Wersja modelu UML | 1.0 |
@@ -157,6 +157,7 @@ Biblioteka obsługuje wnioski EGiB i P oraz warianty P1–P6. Dla P1, P2, P3, P4
 | [README.md](README.md) | Informacje ogólne o projekcie |
 | [CHANGELOG.md](CHANGELOG.md) | Historia zmian |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Zasady zgłaszania uwag i propozycji zmian |
+| [SECURITY.md](SECURITY.md) | Zasady zgłaszania podatności |
 | [LICENSE](LICENSE) | Zakres MIT, CC BY 4.0 i licencji materiałów zewnętrznych |
 
 ## 7. Schemat aplikacyjny XSD
@@ -202,10 +203,8 @@ Wymagania te dotyczą wyłącznie udostępnionej implementacji referencyjnej. W�
 
 ### Pobranie repozytorium
 
-Ustaw `REPOSITORY_URL` na potwierdzony adres repozytorium.
-
 ```bash
-git clone "$REPOSITORY_URL" eWnioskiPZGiK
+git clone https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK.git
 cd eWnioskiPZGiK
 ```
 
@@ -245,7 +244,7 @@ Zestaw testów będzie rozwijany wraz z biblioteką. Pozytywny wynik wszystkich 
 
 ## 12. Wersjonowanie
 
-Planowane oznaczenia wydań stosują wersjonowanie semantyczne (Semantic Versioning). Obecna techniczna wersja biblioteki zadeklarowana w projekcie C# to `1.0.0.0`.
+Oznaczenia wydań stosują wersjonowanie semantyczne (Semantic Versioning). Wersja wydania i pakietu NuGet (`Version`) to `1.0.0-beta.1`. Techniczna wersja biblioteki (`AssemblyVersion` i `FileVersion`) to `1.0.0.0`.
 
 | Przykładowa wersja | Znaczenie |
 |---|---|
@@ -258,7 +257,7 @@ Wersjonowanie biblioteki jest niezależne od wersjonowania schematu aplikacyjneg
 
 Informacje o zmianach wprowadzanych w kolejnych wydaniach zamieszczane są w pliku [CHANGELOG.md](CHANGELOG.md).
 
-Opublikowane wydania będzie można znaleźć w sekcji Releases docelowego repozytorium.
+Wydania są udostępniane w sekcji [Releases](https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK/releases).
 
 ## 13. Zgłaszanie błędów i propozycji zmian
 
@@ -275,11 +274,11 @@ Zgłoszenia mogą dotyczyć w szczególności:
 - interoperacyjności systemów;
 - propozycji rozszerzenia funkcjonalności.
 
-Błędy, uwagi i propozycje zmian można zgłaszać w zakładce Issues docelowego repozytorium, jeśli jest dostępna.
+Błędy, uwagi i propozycje zmian można zgłaszać w zakładce [Issues](https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK/issues), jeśli jest dostępna.
 
 W zgłoszeniach nie należy zamieszczać danych osobowych, rzeczywistych wniosków zawierających informacje podlegające ochronie ani innych danych, których publiczne udostępnienie jest niedopuszczalne.
 
-Szczegółowe informacje dotyczące zgłaszania uwag znajdują się w pliku [CONTRIBUTING.md](CONTRIBUTING.md).
+Szczegółowe informacje dotyczące zgłaszania uwag znajdują się w pliku [CONTRIBUTING.md](CONTRIBUTING.md). Podatności należy zgłaszać zgodnie z [SECURITY.md](SECURITY.md).
 
 ## 14. Licencja
 
