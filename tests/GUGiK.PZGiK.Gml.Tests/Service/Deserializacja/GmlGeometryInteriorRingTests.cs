@@ -78,7 +78,12 @@ public sealed class GmlGeometryInteriorRingTests
             <gml:interior><gml:LinearRing><gml:posList>1 1 2 2</gml:posList></gml:LinearRing></gml:interior>
             """;
 
-        Assert.Throws<FormatException>(() => new WniosekDeserializer().DeserializeFromString(CreateXml(interior)));
+        var result = new WniosekDeserializer().DeserializeFromString(CreateXml(interior));
+        var geometry = result.WniosekP!.WnioskiP1.Single()
+            .DaneIdentyfikujaceObszar!.WspolrzedneWielokataWUklInnym;
+
+        Assert.That(geometry, Is.Not.Null);
+        Assert.That(geometry!.IsEmpty, Is.True);
     }
 
     private static LinearRing Ring(GeometryFactory factory, params (double X, double Y)[] points) =>

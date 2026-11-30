@@ -4,5 +4,8 @@ obj/
 *.user
 *.lscache
 
-# Robocze arkusze walidacyjne
-tests/**/DaneTestowe/*.xlsx
+# Excel files
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb

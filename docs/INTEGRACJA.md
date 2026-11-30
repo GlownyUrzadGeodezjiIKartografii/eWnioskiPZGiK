@@ -16,9 +16,63 @@ Element główny: `Wniosek`. Przestrzeń aplikacyjna: `https://geoportal.gov.pl/
 
 Model `Wniosek` udostępnia `WewnetrznyId`, `WniosekP` i `WniosekEGiB`. Model P zawiera kolekcje `WnioskiP1`–`WnioskiP6`. Nie należy zakładać, że każda kolekcja zawiera dokładnie jeden element. Krotności i wymagania należy sprawdzać w XSD i regułach właściwych dla wydania.
 
-## Geometria i identyfikatory
+## Identyfikacja obszaru
 
-Modele obszaru wykorzystują `MultiPolygon` z NetTopologySuite, w tym pola dotyczące układu 2000 oraz innych układów. Przed importem należy zweryfikować układ odniesienia, kolejność osi, poprawność geometrii i zgodność z obszarem właściwości organu. Nie zakładać automatycznej transformacji współrzędnych.
+W P1, P2, P3, P4 i P6 geometria obszaru jest reprezentowana przez `MultiPolygon` z NetTopologySuite i zapisywana jako `gml:MultiSurface`. Przed importem sprawdź układ odniesienia, kolejność osi i właściwość organu. Biblioteka nie transformuje współrzędnych automatycznie.
+
+| Właściwość C# | Element XML | Typ C# | Typ XSD | Krotność |
+|---|---|---|---|---|
+| `WspolrzedneWielokataWUklInnymLiczbaZalacznikow` | `wnp:wspolrzedneWielokataWUklInnymLiczbaZalacznikow` | `int?` | `xs:nonNegativeInteger` | `0..1` |
+| `WspolrzedneWielokataWUklInnymOpis` | `wnp:wspolrzedneWielokataWUklInnymOpis` | `string?` | `xs:string` | `0..1` |
+| `ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow` | `wnp:obszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow` | `int?` | `xs:nonNegativeInteger` | `0..1` |
+| `ObszarOkreslonyWektorowoWUklInnymOpis` | `wnp:obszarOkreslonyWektorowoWUklInnymOpis` | `string?` | `xs:string` | `0..1` |
+
+Walidator modelu stosuje parę pól odpowiadającą wybranemu `rodzajDanychIdentyfikujacychObszar`. Dla `wspolrzedneWielokataWUklInnym` jest to para dotycząca współrzędnych wielokąta, a dla `obszarOkreslonyWZalacznikuWektorowymWUklInnym` para dotycząca obszaru wektorowego.
+
+- Jeśli odpowiadający element geometrii pominięto, liczba załączników musi być większa od zera, a opis musi zawierać co najmniej jeden znak inny niż biały. Biblioteka nie sprawdza faktycznej obecności ani zawartości plików załączników.
+- Jeśli element geometrii przekazano, geometria musi być niepusta, poprawna topologicznie i mieć dodatnią powierzchnię. Błędna geometria powoduje błąd również przy poprawnych metadanych załączników. Przy poprawnej geometrii metadane są opcjonalne, a podana liczba musi być nieujemna.
+- Wybrane warianty geometryczne w układzie 2000 wymagają poprawnej geometrii. P5 identyfikuje obszar przez jednostki podziału terytorialnego kraju lub jednostki podziału do celów EGiB, zależnie od wybranego rodzaju.
+
+### Przykłady integracyjne
+
+Poniższe fragmenty umieść wewnątrz typu danych obszaru właściwego dla wniosku. Zakładają zadeklarowane prefiksy `wnp` i `gml`. Wyniki dotyczą walidacji danych obszaru.
+
+**Poprawna geometria w innym układzie.** Walidacja przechodzi bez metadanych załączników.
+
+```xml
+<wnp:wspolrzedneWielokataWUklInnym>
+  <gml:MultiSurface gml:id="obszar-1" srsName="urn:ogc:def:crs:EPSG::2180">
+    <gml:surfaceMember>
+      <gml:Polygon gml:id="wielokat-1">
+        <gml:exterior>
+          <gml:LinearRing>
+            <gml:posList>500000 500000 500010 500000 500010 500010 500000 500010 500000 500000</gml:posList>
+          </gml:LinearRing>
+        </gml:exterior>
+      </gml:Polygon>
+    </gml:surfaceMember>
+  </gml:MultiSurface>
+</wnp:wspolrzedneWielokataWUklInnym>
+<wnp:rodzajDanychIdentyfikujacychObszar>wspolrzedneWielokataWUklInnym</wnp:rodzajDanychIdentyfikujacychObszar>
+```
+
+**Pominięta geometria i opisany załącznik.** Walidacja przechodzi dla wariantu obszaru wektorowego w innym układzie.
+
+```xml
+<wnp:obszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow>1</wnp:obszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow>
+<wnp:obszarOkreslonyWektorowoWUklInnymOpis>Granica obszaru w układzie PL-1992</wnp:obszarOkreslonyWektorowoWUklInnymOpis>
+<wnp:rodzajDanychIdentyfikujacychObszar>obszarOkreslonyWZalacznikuWektorowymWUklInnym</wnp:rodzajDanychIdentyfikujacychObszar>
+```
+
+**Pusta geometria mimo opisania załącznika.** Dodanie poniższego elementu przed liczbą załączników w drugim przykładzie powoduje błąd walidacji modelu. Błąd wystąpi także przy wielokącie samoprzecinającym się.
+
+```xml
+<wnp:obszarOkreslonyWektorowoWUklInnym>
+  <gml:MultiSurface gml:id="pusty-obszar" srsName="urn:ogc:def:crs:EPSG::2180" />
+</wnp:obszarOkreslonyWektorowoWUklInnym>
+```
+
+## Identyfikatory
 
 Identyfikatory działek, budynków, lokali i jednostek podziału należy traktować jako tekst. Zachować ich oryginalną postać, w tym zera wiodące i oznaczenia historyczne. Reguły identyfikatorów mogą ewoluować w wersjach BETA; poprawność składni nie dowodzi istnienia obiektu w EGiB.
 

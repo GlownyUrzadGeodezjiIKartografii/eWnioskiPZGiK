@@ -39,11 +39,15 @@ public static class DaneIdentyfikujaceObszarValidMapper
 
         valid.WspolrzedneWielokataWUkl2000 = new PropertyValid<MultiPolygon?> { Value = model.WspolrzedneWielokataWUkl2000 };
         valid.WspolrzedneWielokataWUklInnym = new PropertyValid<MultiPolygon?> { Value = model.WspolrzedneWielokataWUklInnym };
+        valid.WspolrzedneWielokataWUklInnymLiczbaZalacznikow = new PropertyValid<int?> { Value = model.WspolrzedneWielokataWUklInnymLiczbaZalacznikow };
+        valid.WspolrzedneWielokataWUklInnymOpis = new PropertyValid<string?> { Value = model.WspolrzedneWielokataWUklInnymOpis };
 
         valid.LiczbaZalacznikowGraficznych = new PropertyValid<int?> { Value = model.LiczbaZalacznikowGraficznych };
 
         valid.ObszarOkreslonyWektorowoWUkl2000 = new PropertyValid<MultiPolygon?> { Value = model.ObszarOkreslonyWektorowoWUkl2000 };
         valid.ObszarOkreslonyWektorowoWUklInnym = new PropertyValid<MultiPolygon?> { Value = model.ObszarOkreslonyWektorowoWUklInnym };
+        valid.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow = new PropertyValid<int?> { Value = model.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow };
+        valid.ObszarOkreslonyWektorowoWUklInnymOpis = new PropertyValid<string?> { Value = model.ObszarOkreslonyWektorowoWUklInnymOpis };
     }
     public static void MapBaseToModel(DaneIdentyfikujaceObszarValid valid, DaneIdentyfikujaceObszar model)
     {
@@ -58,10 +62,14 @@ public static class DaneIdentyfikujaceObszarValidMapper
 
         model.WspolrzedneWielokataWUkl2000 = valid.WspolrzedneWielokataWUkl2000.Value;
         model.WspolrzedneWielokataWUklInnym = valid.WspolrzedneWielokataWUklInnym.Value;
+        model.WspolrzedneWielokataWUklInnymLiczbaZalacznikow = valid.WspolrzedneWielokataWUklInnymLiczbaZalacznikow.Value;
+        model.WspolrzedneWielokataWUklInnymOpis = valid.WspolrzedneWielokataWUklInnymOpis.Value;
 
         model.LiczbaZalacznikowGraficznych = valid.LiczbaZalacznikowGraficznych.Value;
 
         model.ObszarOkreslonyWektorowoWUkl2000 = valid.ObszarOkreslonyWektorowoWUkl2000.Value;
         model.ObszarOkreslonyWektorowoWUklInnym = valid.ObszarOkreslonyWektorowoWUklInnym.Value;
+        model.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow = valid.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow.Value;
+        model.ObszarOkreslonyWektorowoWUklInnymOpis = valid.ObszarOkreslonyWektorowoWUklInnymOpis.Value;
     }
 }

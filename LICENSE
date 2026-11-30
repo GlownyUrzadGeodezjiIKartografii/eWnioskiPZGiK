@@ -2,10 +2,11 @@
 
 Copyright (c) 2026 Główny Urząd Geodezji i Kartografii (GUGiK)
 
-Official repository:
-https://github.com/GlownyUrzadGeodezjiiKartografii/eWnioskiPZGiK
+Project: eWnioski PZGiK
 
 ## 1. Software – MIT License
+
+The MIT license below covers the source code and tests developed by GUGiK. The GUGiK application XSD, UML model and project documentation are covered by section 2. Third-party materials are covered by section 3.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -25,9 +26,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## 2. XML Schema Definitions (XSD) and Documentation – CC BY 4.0
+## 2. Application XSD, UML and Documentation – CC BY 4.0
 
-XML Schema Definitions (XSD) and documentation developed by Główny Urząd
+The application XML Schema Definition (XSD), UML model and documentation developed by Główny Urząd
 Geodezji i Kartografii are licensed under the Creative Commons Attribution
 4.0 International License (CC BY 4.0).
 
@@ -41,8 +42,7 @@ Recommended attribution:
 
 Copyright (c) 2026 Główny Urząd Geodezji i Kartografii (GUGiK).
 
-Source:
-https://github.com/GlownyUrzadGeodezjiiKartografii/eWnioskiPZGiK
+Source: eWnioski PZGiK. Include a link to the original file or release.
 
 License: CC BY 4.0.
 

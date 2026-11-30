@@ -2,6 +2,7 @@ using System.Text;
 using System.Xml;
 using System.Xml.Schema;
 using FluentAssertions;
+using NetTopologySuite.Geometries;
 
 namespace GUGiK.PZGiK.Gml.Tests;
 
@@ -167,6 +168,50 @@ public sealed class WniosekSerializacjaTests
 
         var xml = new WniosekSerializer().SerializeToString(obj);
 
+        AssertGmlZgodnyZXsd(xml);
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void PowinienZachowacZalacznikiIOpisyInnegoUkladuWP1IP2346(bool zGeometria)
+    {
+        var original = LoadFromFile(PathOf("przykladowy-wniosek-P-P123456-EGiB.gml"));
+        var p1 = original.WniosekP!.WnioskiP1[0].DaneIdentyfikujaceObszar!;
+        var p2346 = original.WniosekP.WnioskiP6[0].DaneIdentyfikujaceObszar!;
+
+        var factory = new GeometryFactory(new PrecisionModel(), 2180);
+        var geometry = zGeometria
+            ? factory.CreateMultiPolygon([factory.CreatePolygon(
+                [new Coordinate(0, 0), new Coordinate(10, 0), new Coordinate(0, 10), new Coordinate(0, 0)])])
+            : null;
+
+        p1.WspolrzedneWielokataWUklInnym = geometry;
+        p1.WspolrzedneWielokataWUklInnymLiczbaZalacznikow = 1;
+        p1.WspolrzedneWielokataWUklInnymOpis = " Współrzędne P1 & załącznik ";
+        p1.ObszarOkreslonyWektorowoWUklInnym = geometry;
+        p1.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow = 2;
+        p1.ObszarOkreslonyWektorowoWUklInnymOpis = "Obszar P1";
+
+        p2346.WspolrzedneWielokataWUklInnym = geometry;
+        p2346.WspolrzedneWielokataWUklInnymLiczbaZalacznikow = 3;
+        p2346.WspolrzedneWielokataWUklInnymOpis = "Współrzędne P6";
+        p2346.ObszarOkreslonyWektorowoWUklInnym = geometry;
+        p2346.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow = 4;
+        p2346.ObszarOkreslonyWektorowoWUklInnymOpis = "Obszar P6 <opis>";
+
+        var xml = new WniosekSerializer().SerializeToString(original);
+        var roundTrip = new WniosekDeserializer().DeserializeFromString(xml);
+
+        AssertGmlZgodnyZXsd(xml);
+        WniosekGmlAssertions.AssertSerializedObjectRoundTripsEveryProperty(original, roundTrip);
+    }
+
+    private static void AssertGmlZgodnyZXsd(string xml)
+    {
+        using var schemaStream = typeof(WniosekSerializacjaTests).Assembly
+            .GetManifestResourceStream("wniosek_epzgik_powiatowy_1.0.xsd")
+            ?? throw new InvalidOperationException("Brak schematu wniosek_epzgik_powiatowy_1.0.xsd w zasobach testów.");
+        using var schemaReader = XmlReader.Create(schemaStream);
         var resolver = new XmlUrlResolver();
 
         var schemas = new XmlSchemaSet
@@ -176,7 +221,7 @@ public sealed class WniosekSerializacjaTests
 
         schemas.Add(
             WnpNamespace.Wnp,
-            PathOf("wniosek_epzgik_powiatowy_1.0.xsd"));
+            schemaReader);
 
         schemas.Compile();
 

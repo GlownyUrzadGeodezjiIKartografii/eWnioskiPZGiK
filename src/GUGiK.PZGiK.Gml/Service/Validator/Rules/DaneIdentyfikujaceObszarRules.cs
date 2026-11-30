@@ -32,8 +32,10 @@ public static class DaneIdentyfikujaceObszarRules
                 jpEGiB.Value.Count == 0 &&
                 wspolrzedne2000.Value is null &&
                 wspolrzedneInnym.Value is null &&
+                !HasAttachmentDescription(v.WspolrzedneWielokataWUklInnymLiczbaZalacznikow.Value, v.WspolrzedneWielokataWUklInnymOpis.Value) &&
                 obszar2000.Value is null &&
-                obszarInnym.Value is null)
+                obszarInnym.Value is null &&
+                !HasAttachmentDescription(v.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow.Value, v.ObszarOkreslonyWektorowoWUklInnymOpis.Value))
             {
                 jpk.SetFail("Co najmniej jedno z pól: JednostkiPodzialuTerytKraju, JednostkiPodzialuDlaCelowEGiB, WspolrzedneWielokataWUkl2000, WspolrzedneWielokataWUklInnym, ObszarOkreslonyWektorowoWUkl2000 lub ObszarOkreslonyWektorowoWUklInnym musi być wybrane.", CodeValidation.MissingData);
                 jpEGiB.SetFail("Co najmniej jedno z pól: JednostkiPodzialuTerytKraju, JednostkiPodzialuDlaCelowEGiB, WspolrzedneWielokataWUkl2000, WspolrzedneWielokataWUklInnym, ObszarOkreslonyWektorowoWUkl2000 lub ObszarOkreslonyWektorowoWUklInnym musi być wybrane.", CodeValidation.MissingData);
@@ -113,22 +115,11 @@ public static class DaneIdentyfikujaceObszarRules
 
                 case WniosekP1RodzajDanychIdentyfikujacychObszar.WspolrzedneWielokataWUklInnym:
                     {
-                        if (IsMissingGeometry(wspolrzedneInnym.Value))
-                        {
-                            wspolrzedneInnym.SetFail(
-                                "Pole WspolrzedneWielokataWUklInnym jest wymagane.",
-                                CodeValidation.MissingData);
-                        }
-                        else if (IsInvalidGeometry(wspolrzedneInnym.Value))
-                        {
-                            SetInvalidGeometry(
-                                wspolrzedneInnym,
-                                nameof(WniosekP1DaneIdentyfikujaceObszarValid.WspolrzedneWielokataWUklInnym));
-                        }
-                        else
-                        {
-                            wspolrzedneInnym.SetPass();
-                        }
+                        ValidateOtherCoordinateSystem(
+                            wspolrzedneInnym,
+                            v.WspolrzedneWielokataWUklInnymLiczbaZalacznikow,
+                            v.WspolrzedneWielokataWUklInnymOpis,
+                            nameof(DaneIdentyfikujaceObszarValid.WspolrzedneWielokataWUklInnym));
 
                         break;
                     }
@@ -162,22 +153,11 @@ public static class DaneIdentyfikujaceObszarRules
 
                 case WniosekP1RodzajDanychIdentyfikujacychObszar.ObszarOkreslonyWZalacznikuWektorowymWUklInnym:
                     {
-                        if (IsMissingGeometry(obszarInnym.Value))
-                        {
-                            obszarInnym.SetFail(
-                                "Pole ObszarOkreslonyWZalacznikuWektorowymWUklInnym jest wymagane.",
-                                CodeValidation.MissingData);
-                        }
-                        else if (IsInvalidGeometry(obszarInnym.Value))
-                        {
-                            SetInvalidGeometry(
-                                obszarInnym,
-                                nameof(WniosekP1DaneIdentyfikujaceObszarValid.ObszarOkreslonyWektorowoWUklInnym));
-                        }
-                        else
-                        {
-                            obszarInnym.SetPass();
-                        }
+                        ValidateOtherCoordinateSystem(
+                            obszarInnym,
+                            v.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow,
+                            v.ObszarOkreslonyWektorowoWUklInnymOpis,
+                            nameof(DaneIdentyfikujaceObszarValid.ObszarOkreslonyWektorowoWUklInnym));
 
                         break;
                     }
@@ -218,8 +198,10 @@ public static class DaneIdentyfikujaceObszarRules
                 jpEGiB.Value.Count == 0 &&
                 wspolrzedne2000.Value is null &&
                 wspolrzedneInnym.Value is null &&
+                !HasAttachmentDescription(v.WspolrzedneWielokataWUklInnymLiczbaZalacznikow.Value, v.WspolrzedneWielokataWUklInnymOpis.Value) &&
                 obszar2000.Value is null &&
-                obszarInnym.Value is null)
+                obszarInnym.Value is null &&
+                !HasAttachmentDescription(v.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow.Value, v.ObszarOkreslonyWektorowoWUklInnymOpis.Value))
             {
                 jpk.SetFail("Co najmniej jedno z pól: JednostkiPodzialuTerytKraju, JednostkiPodzialuDlaCelowEGiB, WspolrzedneWielokataWUkl2000, WspolrzedneWielokataWUklInnym, ObszarOkreslonyWektorowoWUkl2000 lub ObszarOkreslonyWektorowoWUklInnym musi być wybrane.", CodeValidation.MissingData);
                 jpEGiB.SetFail("Co najmniej jedno z pól: JednostkiPodzialuTerytKraju, JednostkiPodzialuDlaCelowEGiB, WspolrzedneWielokataWUkl2000, WspolrzedneWielokataWUklInnym, ObszarOkreslonyWektorowoWUkl2000 lub ObszarOkreslonyWektorowoWUklInnym musi być wybrane.", CodeValidation.MissingData);
@@ -285,22 +267,11 @@ public static class DaneIdentyfikujaceObszarRules
 
                 case WniosekP2346RodzajDanychIdentyfikujacychObszar.WspolrzedneWielokataWUklInnym:
                     {
-                        if (IsMissingGeometry(wspolrzedneInnym.Value))
-                        {
-                            wspolrzedneInnym.SetFail(
-                                "Pole WspolrzedneWielokataWUklInnym jest wymagane.",
-                                CodeValidation.MissingData);
-                        }
-                        else if (IsInvalidGeometry(wspolrzedneInnym.Value))
-                        {
-                            SetInvalidGeometry(
-                                wspolrzedneInnym,
-                                nameof(WniosekP2346DaneIdentyfikujaceObszarValid.WspolrzedneWielokataWUklInnym));
-                        }
-                        else
-                        {
-                            wspolrzedneInnym.SetPass();
-                        }
+                        ValidateOtherCoordinateSystem(
+                            wspolrzedneInnym,
+                            v.WspolrzedneWielokataWUklInnymLiczbaZalacznikow,
+                            v.WspolrzedneWielokataWUklInnymOpis,
+                            nameof(DaneIdentyfikujaceObszarValid.WspolrzedneWielokataWUklInnym));
 
                         break;
                     }
@@ -336,22 +307,11 @@ public static class DaneIdentyfikujaceObszarRules
 
                 case WniosekP2346RodzajDanychIdentyfikujacychObszar.ObszarOkreslonyWZalacznikuWektorowymWUklInnym:
                     {
-                        if (IsMissingGeometry(obszarInnym.Value))
-                        {
-                            obszarInnym.SetFail(
-                                "Pole ObszarOkreslonyWZalacznikuWektorowymWUklInnym jest wymagane.",
-                                CodeValidation.MissingData);
-                        }
-                        else if (IsInvalidGeometry(obszarInnym.Value))
-                        {
-                            SetInvalidGeometry(
-                                obszarInnym,
-                                nameof(WniosekP2346DaneIdentyfikujaceObszarValid.ObszarOkreslonyWektorowoWUklInnym));
-                        }
-                        else
-                        {
-                            obszarInnym.SetPass();
-                        }
+                        ValidateOtherCoordinateSystem(
+                            obszarInnym,
+                            v.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow,
+                            v.ObszarOkreslonyWektorowoWUklInnymOpis,
+                            nameof(DaneIdentyfikujaceObszarValid.ObszarOkreslonyWektorowoWUklInnym));
 
                         break;
                     }
@@ -431,6 +391,44 @@ public static class DaneIdentyfikujaceObszarRules
         }
 
         fv.SetStatus();
+    }
+
+    private static void ValidateOtherCoordinateSystem(
+        PropertyValid<MultiPolygon?> geometry,
+        PropertyValid<int?> attachmentCount,
+        PropertyValid<string?> description,
+        string fieldName)
+    {
+        if (attachmentCount.Value is < 0)
+        {
+            attachmentCount.SetFail("Liczba załączników nie może być ujemna.", CodeValidation.InvalidData);
+        }
+        else
+        {
+            attachmentCount.SetPass();
+        }
+
+        description.SetPass();
+
+        if (IsInvalidGeometry(geometry.Value))
+        {
+            SetInvalidGeometry(geometry, fieldName);
+        }
+        else if (geometry.Value is null && !HasAttachmentDescription(attachmentCount.Value, description.Value))
+        {
+            geometry.SetFail(
+                $"Dla pola {fieldName} podaj geometrię albo dodatnią liczbę załączników i niepusty opis.",
+                CodeValidation.MissingData);
+        }
+        else
+        {
+            geometry.SetPass();
+        }
+    }
+
+    private static bool HasAttachmentDescription(int? attachmentCount, string? description)
+    {
+        return attachmentCount is > 0 && !string.IsNullOrWhiteSpace(description);
     }
 
     private static bool IsMissingGeometry(MultiPolygon? geometry)

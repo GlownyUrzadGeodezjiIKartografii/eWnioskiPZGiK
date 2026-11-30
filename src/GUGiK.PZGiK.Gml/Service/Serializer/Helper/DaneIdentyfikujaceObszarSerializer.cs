@@ -37,6 +37,12 @@ public static class DaneIdentyfikujaceObszarSerializer
         await Mp(x => x.WspolrzedneWielokataWUklInnym)
             .ConfigureAwait(false);
 
+        await Int(x => x.WspolrzedneWielokataWUklInnymLiczbaZalacznikow)
+            .ConfigureAwait(false);
+
+        await GmlPropertyWriter.WriteStringPropIfNotNullAsync(w, p, ns, r, x => x.WspolrzedneWielokataWUklInnymOpis)
+            .ConfigureAwait(false);
+
         await Int(x => x.LiczbaZalacznikowGraficznych)
             .ConfigureAwait(false);
 
@@ -44,6 +50,12 @@ public static class DaneIdentyfikujaceObszarSerializer
             .ConfigureAwait(false);
 
         await Mp(x => x.ObszarOkreslonyWektorowoWUklInnym)
+            .ConfigureAwait(false);
+
+        await Int(x => x.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow)
+            .ConfigureAwait(false);
+
+        await GmlPropertyWriter.WriteStringPropIfNotNullAsync(w, p, ns, r, x => x.ObszarOkreslonyWektorowoWUklInnymOpis)
             .ConfigureAwait(false);
     }
 }

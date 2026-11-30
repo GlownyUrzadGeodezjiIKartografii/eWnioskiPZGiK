@@ -4,7 +4,7 @@ Zachęcamy starostwa, miasta na prawach powiatu i dostawców oprogramowania do t
 
 Zgłoszenie powinno zawierać:
 
-- wersję biblioteki lub commit oraz wersję XSD;
+- oznaczenie wydania lub commit biblioteki oraz wersję XSD. Jeżeli schemat pochodzi z innej rewizji, podaj również jego tag lub commit;
 - środowisko i wersję .NET (jeżeli dotyczy);
 - rodzaj wniosku i opis problemu;
 - kroki odtworzenia, wynik oczekiwany i rzeczywisty;

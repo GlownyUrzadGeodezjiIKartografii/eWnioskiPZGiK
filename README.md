@@ -4,7 +4,7 @@
 
 ![Version](https://img.shields.io/badge/version-1.0.0--beta.1-orange)
 ![Status](https://img.shields.io/badge/status-BETA-orange)
-![License](https://img.shields.io/badge/license-MIT-green)
+![Licencja kodu i testów](https://img.shields.io/badge/kod%20i%20testy-MIT-green)
 ![.NET](https://img.shields.io/badge/.NET-9.0-512BD4)
 ![Language](https://img.shields.io/badge/language-C%23-blue)
 
@@ -14,7 +14,8 @@
 |---|---|
 | Projekt | eWnioski PZGiK |
 | Biblioteka | GUGiK.PZGiK.Gml |
-| Aktualna wersja | 1.0.0-beta.1 |
+| Techniczna wersja biblioteki (`Version` w projekcie C#) | 1.0.0.0 |
+| Planowane oznaczenie wydania BETA | 1.0.0-beta.1 |
 | Status | BETA – wersja rozwojowa |
 | Wersja schematu aplikacyjnego XSD | 1.0 |
 | Wersja modelu UML | 1.0 |
@@ -23,7 +24,7 @@
 | Język programowania | C# |
 | Platforma | .NET 9.0 |
 | Format wymiany danych | GML |
-| Licencja | MIT |
+| Licencje | MIT (kod i testy), CC BY 4.0 (własny XSD, UML i dokumentacja) |
 | Rok publikacji | 2026 |
 
 > **UWAGA – WERSJA BETA**
@@ -143,7 +144,7 @@ Biblioteka obejmuje w szczególności:
 - obsługę danych przestrzennych;
 - mechanizmy wspierające weryfikację poprawności danych.
 
-Zakres funkcjonalny biblioteki będzie rozwijany w kolejnych wydaniach projektu.
+Biblioteka obsługuje wnioski EGiB i P oraz warianty P1–P6. Dla P1, P2, P3, P4 i P6 w wybranych wariantach innego układu współrzędnych geometrię można pominąć po podaniu liczby i opisu załączników. P5 ma odrębne zasady identyfikacji obszaru. Szczegóły i przykłady zawiera [instrukcja integracji](docs/INTEGRACJA.md#identyfikacja-obszaru).
 
 ## 6. Zawartość repozytorium
 
@@ -156,7 +157,7 @@ Zakres funkcjonalny biblioteki będzie rozwijany w kolejnych wydaniach projektu.
 | [README.md](README.md) | Informacje ogólne o projekcie |
 | [CHANGELOG.md](CHANGELOG.md) | Historia zmian |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Zasady zgłaszania uwag i propozycji zmian |
-| [LICENSE](LICENSE) | Treść licencji MIT |
+| [LICENSE](LICENSE) | Zakres MIT, CC BY 4.0 i licencji materiałów zewnętrznych |
 
 ## 7. Schemat aplikacyjny XSD
 
@@ -201,8 +202,10 @@ Wymagania te dotyczą wyłącznie udostępnionej implementacji referencyjnej. W�
 
 ### Pobranie repozytorium
 
+Ustaw `REPOSITORY_URL` na potwierdzony adres repozytorium.
+
 ```bash
-git clone https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK.git
+git clone "$REPOSITORY_URL" eWnioskiPZGiK
 cd eWnioskiPZGiK
 ```
 
@@ -242,7 +245,7 @@ Zestaw testów będzie rozwijany wraz z biblioteką. Pozytywny wynik wszystkich 
 
 ## 12. Wersjonowanie
 
-Biblioteka wykorzystuje wersjonowanie semantyczne (Semantic Versioning).
+Planowane oznaczenia wydań stosują wersjonowanie semantyczne (Semantic Versioning). Obecna techniczna wersja biblioteki zadeklarowana w projekcie C# to `1.0.0.0`.
 
 | Przykładowa wersja | Znaczenie |
 |---|---|
@@ -255,7 +258,7 @@ Wersjonowanie biblioteki jest niezależne od wersjonowania schematu aplikacyjneg
 
 Informacje o zmianach wprowadzanych w kolejnych wydaniach zamieszczane są w pliku [CHANGELOG.md](CHANGELOG.md).
 
-Poszczególne wydania projektu będą dostępne w sekcji [Releases](https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK/releases).
+Opublikowane wydania będzie można znaleźć w sekcji Releases docelowego repozytorium.
 
 ## 13. Zgłaszanie błędów i propozycji zmian
 
@@ -272,7 +275,7 @@ Zgłoszenia mogą dotyczyć w szczególności:
 - interoperacyjności systemów;
 - propozycji rozszerzenia funkcjonalności.
 
-Błędy, uwagi i propozycje zmian można zgłaszać za pośrednictwem zakładki [Issues](https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK/issues).
+Błędy, uwagi i propozycje zmian można zgłaszać w zakładce Issues docelowego repozytorium, jeśli jest dostępna.
 
 W zgłoszeniach nie należy zamieszczać danych osobowych, rzeczywistych wniosków zawierających informacje podlegające ochronie ani innych danych, których publiczne udostępnienie jest niedopuszczalne.
 
@@ -323,7 +326,7 @@ Zalecany sposób wskazania źródła:
 
 > Główny Urząd Geodezji i Kartografii – eWnioski PZGiK.
 >
-> Źródło: https://github.com/GlownyUrzadGeodezjiIKartografii/eWnioskiPZGiK
+> Źródło: eWnioski PZGiK, z odnośnikiem do wykorzystanego pliku lub wydania.
 >
 > Licencja: CC BY 4.0 – https://creativecommons.org/licenses/by/4.0/
 

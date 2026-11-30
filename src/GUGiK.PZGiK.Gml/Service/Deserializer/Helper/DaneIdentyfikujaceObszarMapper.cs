@@ -26,11 +26,15 @@ internal static class DaneIdentyfikujaceObszarMapper
 
         target.WspolrzedneWielokataWUkl2000 = Parse(SelectMultiSurface(node, "wspolrzedneWielokataWUkl2000"));
 
-        target.WspolrzedneWielokataWUklInnym = Parse(SelectMultiSurface(node, "wspolrzedneWielokataWUklInnym"));
+        target.WspolrzedneWielokataWUklInnym = GmlGeometryParser.ParseOtherCoordinateSystem(node.FindFirstChildByLocalName("wspolrzedneWielokataWUklInnym"));
+        target.WspolrzedneWielokataWUklInnymLiczbaZalacznikow = node.FindFirstChildByLocalName("wspolrzedneWielokataWUklInnymLiczbaZalacznikow")?.GetIntegerByLocalName("wspolrzedneWielokataWUklInnymLiczbaZalacznikow");
+        target.WspolrzedneWielokataWUklInnymOpis = node.FindFirstChildByLocalName("wspolrzedneWielokataWUklInnymOpis")?.InnerText;
 
         target.ObszarOkreslonyWektorowoWUkl2000 = Parse(SelectMultiSurface(node, "obszarOkreslonyWektorowoWUkl2000"));
 
-        target.ObszarOkreslonyWektorowoWUklInnym = Parse(SelectMultiSurface(node, "obszarOkreslonyWektorowoWUklInnym"));
+        target.ObszarOkreslonyWektorowoWUklInnym = GmlGeometryParser.ParseOtherCoordinateSystem(node.FindFirstChildByLocalName("obszarOkreslonyWektorowoWUklInnym"));
+        target.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow = node.FindFirstChildByLocalName("obszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow")?.GetIntegerByLocalName("obszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow");
+        target.ObszarOkreslonyWektorowoWUklInnymOpis = node.FindFirstChildByLocalName("obszarOkreslonyWektorowoWUklInnymOpis")?.InnerText;
     }
     public static void MapBase(XmlNode node, WniosekP5DaneIdentyfikujaceObszar target)
     {

@@ -6,4 +6,4 @@ Model UML opisuje klasy, atrybuty, typy danych, relacje i krotności. Należy ko
 
 - [Instrukcja integracji](INTEGRACJA.md)
 - [Schemat aplikacyjny](../schemas/README.md)
-- [API biblioteki](../src/GUGiK.PZGiK.Gml/README.md)
+- [Kod źródłowy biblioteki](../src/GUGiK.PZGiK.Gml/)

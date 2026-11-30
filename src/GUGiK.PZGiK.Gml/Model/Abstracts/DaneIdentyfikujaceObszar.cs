@@ -36,6 +36,12 @@ public abstract class DaneIdentyfikujaceObszar
     [GmlAttribute("wspolrzedneWielokataWUklInnym")]
     public MultiPolygon? WspolrzedneWielokataWUklInnym { get; set; }
 
+    [GmlAttribute("wspolrzedneWielokataWUklInnymLiczbaZalacznikow")]
+    public int? WspolrzedneWielokataWUklInnymLiczbaZalacznikow { get; set; }
+
+    [GmlAttribute("wspolrzedneWielokataWUklInnymOpis")]
+    public string? WspolrzedneWielokataWUklInnymOpis { get; set; }
+
     [GmlAttribute("liczbaZalacznikowGraficznych")]
     public int? LiczbaZalacznikowGraficznych { get; set; }
 
@@ -44,4 +50,10 @@ public abstract class DaneIdentyfikujaceObszar
 
     [GmlAttribute("obszarOkreslonyWektorowoWUklInnym")]
     public MultiPolygon? ObszarOkreslonyWektorowoWUklInnym { get; set; }
+
+    [GmlAttribute("obszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow")]
+    public int? ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow { get; set; }
+
+    [GmlAttribute("obszarOkreslonyWektorowoWUklInnymOpis")]
+    public string? ObszarOkreslonyWektorowoWUklInnymOpis { get; set; }
 }

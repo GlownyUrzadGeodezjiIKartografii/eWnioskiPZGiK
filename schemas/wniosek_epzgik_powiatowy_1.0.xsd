@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<!--GUGiK 01.10.2026-->
+<!--GUGiK 30.11.2026-->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            elementFormDefault="qualified"
            targetNamespace="https://geoportal.gov.pl/schemas/wniosek.epzgik.powiatowy/1.0"
@@ -105,6 +105,14 @@
 					            type="gml:MultiSurfacePropertyType"
 					            minOccurs="0"
 					            maxOccurs="1"/>
+					<xs:element name="wspolrzedneWielokataWUklInnymLiczbaZalacznikow"
+					            type="xs:nonNegativeInteger"
+					            minOccurs="0"
+					            maxOccurs="1"/>
+					<xs:element name="wspolrzedneWielokataWUklInnymOpis"
+					            type="xs:string"
+					            minOccurs="0"
+					            maxOccurs="1"/>
 					<xs:element name="liczbaZalacznikowGraficznych"
 					            type="xs:integer"
 					            minOccurs="0"
@@ -115,6 +123,14 @@
 					            maxOccurs="1"/>
 					<xs:element name="obszarOkreslonyWektorowoWUklInnym"
 					            type="gml:MultiSurfacePropertyType"
+					            minOccurs="0"
+					            maxOccurs="1"/>
+					<xs:element name="obszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow"
+					            type="xs:nonNegativeInteger"
+					            minOccurs="0"
+					            maxOccurs="1"/>
+					<xs:element name="obszarOkreslonyWektorowoWUklInnymOpis"
+					            type="xs:string"
 					            minOccurs="0"
 					            maxOccurs="1"/>
 				</xs:sequence>

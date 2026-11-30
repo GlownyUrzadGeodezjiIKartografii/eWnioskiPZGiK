@@ -6,29 +6,61 @@ namespace GUGiK.PZGiK.Gml;
 
 internal static class GmlGeometryParser
 {
-    private static List<Polygon> ReadPolygons(XmlNode multiSurfaceNode)
+    private static List<Polygon> ReadPolygons(XmlNode multiSurfaceNode, bool strict = false)
     {
         var polygons = new List<Polygon>();
 
-        foreach (XmlNode polygonNode in EnumerateDescendantsByLocalName(multiSurfaceNode, "Polygon"))
-        {
-            var coords = TryReadExteriorRingCoordinates(polygonNode);
+        var polygonNodes = strict
+            ? ReadSurfaceMembers(multiSurfaceNode)
+            : EnumerateDescendantsByLocalName(multiSurfaceNode, "Polygon");
 
-            if (coords == null) { continue; }
-            if (coords.Count < 4) { continue; }
+        foreach (var polygonNode in polygonNodes)
+        {
+            var coords = TryReadExteriorRingCoordinates(polygonNode, strict);
+
+            if (coords == null || coords.Count < 4)
+            {
+                if (strict) { throw new FormatException("Nieprawidłowy pierścień zewnętrzny poligonu GML."); }
+                continue;
+            }
 
             CloseRingIfNeeded(coords);
 
-            var polygon = CreatePolygon(polygonNode, coords);
+            var polygon = CreatePolygon(polygonNode, coords, strict);
 
-            if (polygon == null) { continue; }
+            if (polygon == null)
+            {
+                if (strict) { throw new FormatException("Nieprawidłowy poligon GML."); }
+                continue;
+            }
 
             polygons.Add(polygon);
         }
 
         return polygons;
     }
-    private static Polygon? CreatePolygon(XmlNode polygonNode, List<Coordinate> exterior)
+    private static IEnumerable<XmlNode> ReadSurfaceMembers(XmlNode multiSurfaceNode)
+    {
+        foreach (var member in multiSurfaceNode.ChildNodes.OfType<XmlElement>()
+                     .Where(element => element.LocalName is "surfaceMember" or "surfaceMembers"))
+        {
+            var surfaces = member.ChildNodes.OfType<XmlElement>().ToArray();
+
+            if (surfaces.Length == 0 ||
+                (member.LocalName == "surfaceMember" && surfaces.Length != 1) ||
+                surfaces.Any(surface => surface.LocalName != "Polygon" || surface.NamespaceURI != multiSurfaceNode.NamespaceURI))
+            {
+                throw new FormatException("Nieprawidłowa powierzchnia w MultiSurface GML.");
+            }
+
+            foreach (var surface in surfaces)
+            {
+                yield return surface;
+            }
+        }
+    }
+
+    private static Polygon? CreatePolygon(XmlNode polygonNode, List<Coordinate> exterior, bool strict)
     {
         var srid = ResolveSrid(polygonNode, null);
         var factory = CreateFactory(srid);
@@ -41,7 +73,7 @@ internal static class GmlGeometryParser
 
         foreach (var interiorNode in EnumerateChildrenByLocalName(polygonNode, "interior"))
         {
-            var coords = TryReadRingCoordinates(interiorNode);
+            var coords = TryReadRingCoordinates(interiorNode, strict);
 
             if (coords == null || coords.Count < 4)
             {
@@ -142,15 +174,15 @@ internal static class GmlGeometryParser
 
         return new GeometryFactory(precisionModel, srid, coordinateSequenceFactory);
     }
-    private static List<Coordinate>? TryReadExteriorRingCoordinates(XmlNode polygonNode)
+    private static List<Coordinate>? TryReadExteriorRingCoordinates(XmlNode polygonNode, bool strict)
     {
         var exteriorNode = FindFirstChildOrDescendantByLocalName(polygonNode, "exterior");
 
         if (exteriorNode == null) { return null; }
 
-        return TryReadRingCoordinates(exteriorNode);
+        return TryReadRingCoordinates(exteriorNode, strict);
     }
-    private static List<Coordinate>? TryReadRingCoordinates(XmlNode boundaryNode)
+    private static List<Coordinate>? TryReadRingCoordinates(XmlNode boundaryNode, bool strict)
     {
         var ringNode = FindFirstChildOrDescendantByLocalName(boundaryNode, "LinearRing");
 
@@ -158,7 +190,14 @@ internal static class GmlGeometryParser
 
         var dimension = ResolveSrsDimension(ringNode);
 
-        return ReadRingCoordinates(ringNode, dimension);
+        var coordinates = ReadRingCoordinates(ringNode, dimension, strict);
+
+        if (strict && coordinates is { Count: > 0 } && !coordinates[0].Equals2D(coordinates[^1]))
+        {
+            throw new FormatException("Niezamknięty pierścień poligonu GML.");
+        }
+
+        return coordinates;
     }
     private static int ResolveSrsDimension(XmlNode node)
     {
@@ -190,7 +229,7 @@ internal static class GmlGeometryParser
             coords.Add(new Coordinate(first.X, first.Y));
         }
     }
-    private static List<Coordinate>? ReadRingCoordinates(XmlNode linearRingNode, int dimension)
+    private static List<Coordinate>? ReadRingCoordinates(XmlNode linearRingNode, int dimension, bool strict)
     {
         var posListNode = FindFirstChildOrDescendantByLocalName(linearRingNode, "posList");
 
@@ -200,7 +239,7 @@ internal static class GmlGeometryParser
 
             if (string.IsNullOrWhiteSpace(posList)) { return null; }
 
-            return ParsePosListFast(posList, dimension);
+            return ParsePosListFast(posList, dimension, strict);
         }
 
         List<Coordinate>? coords = null;
@@ -209,19 +248,28 @@ internal static class GmlGeometryParser
         {
             var text = posNode.InnerText;
 
-            if (string.IsNullOrWhiteSpace(text)) { continue; }
+            if (!strict && string.IsNullOrWhiteSpace(text)) { continue; }
 
-            if (TryParsePosFast(text, dimension, out var x, out var y))
+            if (TryParsePosFast(text, dimension, out var x, out var y, strict))
             {
                 coords ??= new List<Coordinate>(16);
                 coords.Add(new Coordinate(x, y));
+            }
+            else if (strict)
+            {
+                throw new FormatException("Nieprawidłowe współrzędne poligonu GML.");
             }
         }
 
         return coords;
     }
-    private static List<Coordinate> ParsePosListFast(string posList, int dimension)
+    private static List<Coordinate> ParsePosListFast(string posList, int dimension, bool strict)
     {
+        if (strict)
+        {
+            return ParseStrictPosList(posList, dimension);
+        }
+
         var coords = new List<Coordinate>(64);
 
         int len = posList.Length;
@@ -253,10 +301,44 @@ internal static class GmlGeometryParser
 
         return coords;
     }
-    private static bool TryParsePosFast(string s, int dimension, out double x, out double y)
+    private static List<Coordinate> ParseStrictPosList(string text, int dimension)
+    {
+        var coordinates = new List<Coordinate>();
+        var ordinate = new double[dimension];
+        var index = 0;
+
+        while (true)
+        {
+            SkipWs(text, ref index, text.Length);
+            if (index == text.Length) { return coordinates; }
+
+            for (var axis = 0; axis < dimension; axis++)
+            {
+                SkipWs(text, ref index, text.Length);
+                if (!TryReadDoubleToken(text, ref index, text.Length, out ordinate[axis]) || !double.IsFinite(ordinate[axis]))
+                {
+                    throw new FormatException("Nieprawidłowe współrzędne poligonu GML.");
+                }
+            }
+
+            coordinates.Add(new Coordinate(ordinate[0], ordinate[1]));
+        }
+    }
+
+    private static bool TryParsePosFast(string s, int dimension, out double x, out double y, bool strict)
     {
         x = default;
         y = default;
+
+        if (strict)
+        {
+            var coordinates = ParseStrictPosList(s, dimension);
+            if (coordinates.Count != 1) { return false; }
+
+            x = coordinates[0].X;
+            y = coordinates[0].Y;
+            return true;
+        }
 
         int len = s.Length;
         int i = 0;
@@ -414,6 +496,32 @@ internal static class GmlGeometryParser
                     stack.Push(c);
                 }
             }
+        }
+    }
+
+    public static MultiPolygon? ParseOtherCoordinateSystem(XmlNode? geometryElement)
+    {
+        if (geometryElement == null) { return null; }
+
+        var children = geometryElement.ChildNodes.OfType<XmlElement>().ToArray();
+        if (children.Length != 1 || children[0].LocalName != "MultiSurface" ||
+            children[0].NamespaceURI != "http://www.opengis.net/gml/3.2")
+        {
+            return CreateFactory(0).CreateMultiPolygon();
+        }
+
+        var multiSurface = children[0];
+
+        var srid = ResolveSrid(multiSurface, null);
+        try
+        {
+            var polygons = ReadPolygons(multiSurface, strict: true);
+            return CreateFactory(ResolveSrid(multiSurface, polygons)).CreateMultiPolygon(polygons.ToArray());
+        }
+        catch (FormatException)
+        {
+            // An empty geometry retains the presence of the GML element for validation.
+            return CreateFactory(srid).CreateMultiPolygon();
         }
     }
 

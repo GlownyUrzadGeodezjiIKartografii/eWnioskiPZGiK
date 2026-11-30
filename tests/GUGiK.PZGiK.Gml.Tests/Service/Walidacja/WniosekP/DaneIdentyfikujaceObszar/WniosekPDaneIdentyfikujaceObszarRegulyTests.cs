@@ -607,6 +607,52 @@ public sealed class WniosekPDaneIdentyfikujaceObszarRegulyTests
         v.DodatkoweWyjasnienia.Validation.IsPass().Should().BeTrue();
     }
 
+    [TestCase("brak", 1, "Opis", true)]
+    [TestCase("brak", 0, "Opis", false)]
+    [TestCase("brak", null, "Opis", false)]
+    [TestCase("brak", 1, "  ", false)]
+    [TestCase("poprawna", 0, null, true)]
+    [TestCase("poprawna", -1, "Opis", false)]
+    [TestCase("pusta", 1, "Opis", false)]
+    [TestCase("niepoprawna", 1, "Opis", false)]
+    public void WalidujeZalacznikiDlaObuRodzajowDanychWInnymUkladzie(
+        string geometryKind, int? count, string? description, bool expectedPass)
+    {
+        foreach (var isVector in new[] { false, true })
+        {
+            var p1 = CreateP1();
+            var p2346 = CreateP23457();
+
+            SetP1GeometryRodzaj(p1.Value!, isVector ? P1GeometryCase.ObszarInnym : P1GeometryCase.WspolrzedneInnym);
+            SetP23457GeometryRodzaj(p2346.Value!, isVector ? P23457GeometryCase.ObszarInnym : P23457GeometryCase.WspolrzedneInnym);
+
+            foreach (var area in new DaneIdentyfikujaceObszarValid[] { p1.Value!, p2346.Value! })
+            {
+                var (geometry, attachments, text) = isVector
+                    ? (area.ObszarOkreslonyWektorowoWUklInnym, area.ObszarOkreslonyWektorowoWUklInnymLiczbaZalacznikow, area.ObszarOkreslonyWektorowoWUklInnymOpis)
+                    : (area.WspolrzedneWielokataWUklInnym, area.WspolrzedneWielokataWUklInnymLiczbaZalacznikow, area.WspolrzedneWielokataWUklInnymOpis);
+
+                geometry.Value = geometryKind switch
+                {
+                    "poprawna" => CreateValidPolygon(),
+                    "pusta" => new GeometryFactory().CreateMultiPolygon(),
+                    "niepoprawna" => CreateInvalidPolygon(),
+                    _ => null
+                };
+                attachments.Value = count;
+                text.Value = description;
+            }
+
+            DaneIdentyfikujaceObszarRules.Apply(p1);
+            DaneIdentyfikujaceObszarRules.Apply(p2346);
+
+            p1.Validation.IsPass().Should().Be(expectedPass);
+            p2346.Validation.IsPass().Should().Be(expectedPass);
+            p1.Validation.IsFail().Should().Be(!expectedPass);
+            p2346.Validation.IsFail().Should().Be(!expectedPass);
+        }
+    }
+
     private static PropertyValid<WniosekP1DaneIdentyfikujaceObszarValid> CreateP1()
     {
         return new PropertyValid<WniosekP1DaneIdentyfikujaceObszarValid>
