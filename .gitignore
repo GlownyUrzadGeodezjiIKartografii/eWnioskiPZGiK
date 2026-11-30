@@ -9,3 +9,7 @@ obj/
 *.xlsx
 *.xlsm
 *.xlsb
+
+# Local GitHub publishing tools and documentation
+/Publish-GitHub.ps1
+/Publish-GitHub.md
