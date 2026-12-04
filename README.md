@@ -5,7 +5,7 @@
 ![Version](https://img.shields.io/badge/version-1.0.0--beta.1-orange)
 ![Status](https://img.shields.io/badge/status-BETA-orange)
 ![Licencja kodu i testów](https://img.shields.io/badge/kod%20i%20testy-MIT-green)
-![.NET](https://img.shields.io/badge/.NET-9.0-512BD4)
+![.NET](https://img.shields.io/badge/.NET-11.0-512BD4)
 ![Language](https://img.shields.io/badge/language-C%23-blue)
 
 ## Informacje o projekcie
@@ -22,7 +22,7 @@
 | Wydawca | Główny Urząd Geodezji i Kartografii |
 | Autor biblioteki | Szymon Szczerba |
 | Język programowania | C# |
-| Platforma | .NET 9.0 |
+| Platforma | .NET 11.0 |
 | Format wymiany danych | GML |
 | Licencje | MIT (kod i testy), CC BY 4.0 (własny XSD, UML i dokumentacja) |
 | Rok publikacji | 2026 |
@@ -186,7 +186,7 @@ Stanowi materiał wspierający zrozumienie struktury danych oraz opracowywanie w
 
 Do kompilacji biblioteki referencyjnej oraz uruchomienia testów wymagane są:
 
-- .NET SDK 9.0;
+- .NET SDK 11.0;
 - Git;
 - dostęp do pakietów NuGet wymaganych przez projekt.
 
