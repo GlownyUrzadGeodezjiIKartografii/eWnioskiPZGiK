@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
-    <Authors>Szymon Szczerba</Authors>
+	<Authors>Główny Urząd Geodezji i Kartografii, Szymon Szczerba</Authors>
     <Version>1.0.0.0</Version>
     <Company>Główny Urząd Geodezji i Kartografii</Company>
     <Product></Product>
