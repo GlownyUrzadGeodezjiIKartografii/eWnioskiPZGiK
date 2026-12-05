@@ -206,17 +206,50 @@ public sealed class WniosekSerializacjaTests
         WniosekGmlAssertions.AssertSerializedObjectRoundTripsEveryProperty(original, roundTrip);
     }
 
+    [Test]
+    public void PowinienOdrzucicNiekompletnyAdresPodczasWalidacjiXsd()
+    {
+        var errors = WalidujGmlZXsd($"<Adres xmlns=\"{WnpNamespace.Wnp}\" />");
+
+        Assert.That(errors, Is.Not.Empty);
+    }
+
+    [Test]
+    public void PowinienOdrzucicDtdPodczasWalidacjiXsd()
+    {
+        var xml = $"<!DOCTYPE Adres><Adres xmlns=\"{WnpNamespace.Wnp}\" />";
+
+        Assert.Throws<XmlException>(() => WalidujGmlZXsd(xml));
+    }
+
     private static void AssertGmlZgodnyZXsd(string xml)
+    {
+        var errors = WalidujGmlZXsd(xml);
+        errors.Should().BeEmpty(string.Join(Environment.NewLine, errors));
+    }
+
+    private static List<string> WalidujGmlZXsd(string xml)
     {
         using var schemaStream = typeof(WniosekSerializacjaTests).Assembly
             .GetManifestResourceStream("wniosek_epzgik_powiatowy_1.0.xsd")
             ?? throw new InvalidOperationException("Brak schematu wniosek_epzgik_powiatowy_1.0.xsd w zasobach testów.");
-        using var schemaReader = XmlReader.Create(schemaStream);
-        var resolver = new XmlUrlResolver();
+        using var schemaReader = XmlReader.Create(schemaStream, new XmlReaderSettings
+        {
+            DtdProcessing = DtdProcessing.Prohibit,
+            XmlResolver = null
+        });
+        var resolver = new LocalSchemaResolver();
 
         var schemas = new XmlSchemaSet
         {
             XmlResolver = resolver
+        };
+
+        schemas.ValidationEventHandler += (_, e) =>
+        {
+            throw new XmlSchemaException(
+                $"XSD {e.Severity}: {e.Message}",
+                e.Exception);
         };
 
         schemas.Add(
@@ -231,7 +264,7 @@ public sealed class WniosekSerializacjaTests
         {
             ValidationType = ValidationType.Schema,
             Schemas = schemas,
-            XmlResolver = resolver,
+            XmlResolver = null,
             DtdProcessing = DtdProcessing.Prohibit
         };
 
@@ -248,8 +281,7 @@ public sealed class WniosekSerializacjaTests
         {
         }
 
-        errors.Should().BeEmpty(
-            string.Join(Environment.NewLine, errors));
+        return errors;
     }
 
     private static readonly string[] FullCoverageGmlFiles =

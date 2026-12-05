@@ -13,3 +13,6 @@ obj/
 # Local GitHub publishing tools and documentation
 /Publish-GitHub.ps1
 /Publish-GitHub.md
+# Downloaded third-party XML schemas
+/schemas/external/schemas.opengis.net/
+/schemas/external/www.w3.org/

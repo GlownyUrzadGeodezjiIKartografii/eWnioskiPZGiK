@@ -5,7 +5,7 @@
 ![Version](https://img.shields.io/badge/version-1.0.0--beta.1-orange)
 ![Status](https://img.shields.io/badge/status-BETA-orange)
 ![Licencja kodu i testów](https://img.shields.io/badge/kod%20i%20testy-MIT-green)
-![.NET](https://img.shields.io/badge/.NET-9.0-512BD4)
+![.NET](https://img.shields.io/badge/.NET-11.0-512BD4)
 ![Language](https://img.shields.io/badge/language-C%23-blue)
 
 ## Informacje o projekcie
@@ -22,7 +22,7 @@
 | Wydawca | Główny Urząd Geodezji i Kartografii |
 | Autor biblioteki | Szymon Szczerba |
 | Język programowania | C# |
-| Platforma | .NET 9.0 |
+| Platforma | .NET 11.0 |
 | Format wymiany danych | GML |
 | Licencje | MIT (kod i testy), CC BY 4.0 (własny XSD, UML i dokumentacja) |
 | Rok publikacji | 2026 |
@@ -186,8 +186,9 @@ Stanowi materiał wspierający zrozumienie struktury danych oraz opracowywanie w
 
 Do kompilacji biblioteki referencyjnej oraz uruchomienia testów wymagane są:
 
-- .NET SDK 9.0;
+- .NET SDK 11.0;
 - Git;
+- PowerShell (Windows PowerShell 5.1 lub PowerShell 7 na Windows, PowerShell 7 na Linux i macOS);
 - dostęp do pakietów NuGet wymaganych przez projekt.
 
 Biblioteka wykorzystuje następujące podstawowe zależności:
@@ -214,11 +215,23 @@ cd eWnioskiPZGiK
 dotnet restore
 ```
 
-### Kompilacja biblioteki
+### Przygotowanie schematów zewnętrznych
+
+Przed kompilacją rozwiązania lub uruchomieniem testów pobierz 56 schematów XSD z katalogu głównego repozytorium.
+
+```bash
+pwsh -NoProfile -File ./schemas/external/Download-Schemas.ps1
+```
+
+Na Windows można użyć `powershell.exe` zamiast `pwsh`. Przełącznik `-VerifyOnly` sprawdza kompletność i integralność lokalnych kopii bez pobierania. Testy walidacji XSD korzystają z lokalnych zasobów osadzonych w zestawie testów. Szczegóły opisano w [instrukcji schematów zewnętrznych](schemas/external/README.md).
+
+### Kompilacja rozwiązania
 
 ```bash
 dotnet build -c Release
 ```
+
+Samą bibliotekę można zbudować poleceniem `dotnet build src/GUGiK.PZGiK.Gml/GUGiK.PZGiK.Gml.csproj -c Release`.
 
 ### Uruchomienie testów jednostkowych
 

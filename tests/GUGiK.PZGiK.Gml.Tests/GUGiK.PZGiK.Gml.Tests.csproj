@@ -1,12 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
-    <Authors>Szymon Szczerba</Authors>
+    <Authors>Główny Urząd Geodezji i Kartografii, Szymon Szczerba</Authors>
     <Version>1.0.0.0</Version>
     <Company>Główny Urząd Geodezji i Kartografii</Company>
     <Product></Product>
@@ -339,6 +339,28 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <EmbeddedResource Include="../../schemas/wniosek_epzgik_powiatowy_1.0.xsd" LogicalName="wniosek_epzgik_powiatowy_1.0.xsd" />
+    <EmbeddedResource Include="../../schemas/external/**/*.xsd" LogicalName="Schemas.External/%(RecursiveDir)%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
+
+  <Target Name="CheckExternalSchemas"
+          BeforeTargets="PrepareForBuild"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+
+    <ItemGroup>
+      <ExternalSchema Include="../../schemas/external/**/*.xsd" />
+    </ItemGroup>
+
+    <Error Condition="'@(ExternalSchema->Count())' != '56'"
+           Text="External XSD schemas are missing or incomplete. Run schemas/external/Download-Schemas.ps1 before building the test project." />
+
+    <Exec Condition="'$(OS)' == 'Windows_NT'"
+          WorkingDirectory="$(MSBuildProjectDirectory)/../../schemas/external"
+          Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./Download-Schemas.ps1 -VerifyOnly" />
+
+    <Exec Condition="'$(OS)' != 'Windows_NT'"
+          WorkingDirectory="$(MSBuildProjectDirectory)/../../schemas/external"
+          Command="pwsh -NoProfile -File ./Download-Schemas.ps1 -VerifyOnly" />
+
+  </Target>
 
 </Project>
