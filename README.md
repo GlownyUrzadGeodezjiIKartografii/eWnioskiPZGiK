@@ -188,6 +188,7 @@ Do kompilacji biblioteki referencyjnej oraz uruchomienia testów wymagane są:
 
 - .NET SDK 11.0;
 - Git;
+- PowerShell (Windows PowerShell 5.1 lub PowerShell 7 na Windows, PowerShell 7 na Linux i macOS);
 - dostęp do pakietów NuGet wymaganych przez projekt.
 
 Biblioteka wykorzystuje następujące podstawowe zależności:
@@ -214,11 +215,23 @@ cd eWnioskiPZGiK
 dotnet restore
 ```
 
-### Kompilacja biblioteki
+### Przygotowanie schematów zewnętrznych
+
+Przed kompilacją rozwiązania lub uruchomieniem testów pobierz 56 schematów XSD z katalogu głównego repozytorium.
+
+```bash
+pwsh -NoProfile -File ./schemas/external/Download-Schemas.ps1
+```
+
+Na Windows można użyć `powershell.exe` zamiast `pwsh`. Przełącznik `-VerifyOnly` sprawdza kompletność i integralność lokalnych kopii bez pobierania. Testy walidacji XSD korzystają z lokalnych zasobów osadzonych w zestawie testów. Szczegóły opisano w [instrukcji schematów zewnętrznych](schemas/external/README.md).
+
+### Kompilacja rozwiązania
 
 ```bash
 dotnet build -c Release
 ```
+
+Samą bibliotekę można zbudować poleceniem `dotnet build src/GUGiK.PZGiK.Gml/GUGiK.PZGiK.Gml.csproj -c Release`.
 
 ### Uruchomienie testów jednostkowych
 
